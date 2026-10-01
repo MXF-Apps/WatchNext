@@ -81,7 +81,8 @@ QUALITY_TV = "WEBDL-1080p"
 
 
 def sonarr_series(show):
-    return {"title": show["title"], "monitored": True, "tvdbId": show["tvdb"],
+    return {"id": show["id"], "title": show["title"], "monitored": True, "tvdbId": show["tvdb"],
+            "statistics": {"episodeFileCount": sum(ep[4] is not None for ep in show["episodes"])},
             "images": [{"coverType": "poster", "remoteUrl": poster(show["slug"])}]}
 
 
@@ -214,6 +215,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json(sonarr_history())
             if p == "/api/v3/calendar":
                 return self.send_json(sonarr_calendar())
+            if p == "/api/v3/series":
+                return self.send_json([sonarr_series(show) for show in SHOWS])
+            if p == "/api/v3/episode":
+                return self.send_json([sonarr_episode(show, ep, ep[4] is not None)
+                                       for show in SHOWS if str(show["id"]) == q.get("seriesId")
+                                       for ep in show["episodes"]])
         elif self.kind == "radarr":
             if p == "/api/v3/system/status":
                 return self.send_json({"appName": "Radarr", "version": "5.0.0.0 (demo)"})

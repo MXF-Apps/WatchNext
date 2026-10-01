@@ -45,6 +45,7 @@ public struct SonarrClient: SonarrServicing {
                 .init(name: "includeEpisodeFile", value: "true")
             ]
         )
+        async let existingEpisodes = fetchExistingEpisodes(recentSince: recentSince)
 
         do {
             let history = try JSONDecoder().decode(HistoryPageDTO.self, from: await historyData)
@@ -56,10 +57,56 @@ public struct SonarrClient: SonarrServicing {
                 return map(record: record, importedDate: importedDate)
             }
             let upcoming = calendar.map { map(episode: $0, importedDate: nil) }
-            return deduplicate(imported + upcoming)
+            // Existing library files can lack a download-import history event,
+            // especially when they were manually assigned inside the series folder.
+            // Keep history first so its import timestamp wins when both sources exist.
+            return deduplicate(imported + (try await existingEpisodes) + upcoming)
         } catch let error as DecodingError {
-            logger.error("Could not decode Sonarr history/calendar.", error: error, category: "Sonarr")
-            throw NetworkError.decoding("Sonarr history/calendar")
+            logger.error("Could not decode Sonarr episodes.", error: error, category: "Sonarr")
+            throw NetworkError.decoding("Sonarr episodes")
+        }
+    }
+
+    private func fetchExistingEpisodes(recentSince: Date) async throws -> [SonarrEpisode] {
+        let data = try await get(path: "/api/v3/series")
+        let series = try JSONDecoder().decode([SeriesDTO].self, from: data)
+            .filter { $0.id != nil && $0.statistics?.episodeFileCount != 0 }
+
+        // Sonarr requires a series ID for its episode endpoint. Bound the number
+        // of requests in flight, including for large libraries and widgets.
+        return try await withThrowingTaskGroup(of: [SonarrEpisode].self) { group in
+            var iterator = series.makeIterator()
+            for _ in 0..<4 {
+                guard let next = iterator.next() else { break }
+                group.addTask { try await fetchExistingEpisodes(in: next, recentSince: recentSince) }
+            }
+
+            var episodes: [SonarrEpisode] = []
+            for try await batch in group {
+                episodes.append(contentsOf: batch)
+                if let next = iterator.next() {
+                    group.addTask { try await fetchExistingEpisodes(in: next, recentSince: recentSince) }
+                }
+            }
+            return episodes
+        }
+    }
+
+    private func fetchExistingEpisodes(in series: SeriesDTO, recentSince: Date) async throws -> [SonarrEpisode] {
+        guard let seriesID = series.id else { return [] }
+        try Task.checkCancellation()
+        let data = try await get(
+            path: "/api/v3/episode",
+            queryItems: [
+                .init(name: "seriesId", value: String(seriesID)),
+                .init(name: "includeEpisodeFile", value: "true")
+            ]
+        )
+        return try JSONDecoder().decode([EpisodeDTO].self, from: data).compactMap { episode in
+            guard episode.hasFile == true,
+                  let date = DateCoding.parse(episode.episodeFile?.dateAdded),
+                  date >= recentSince else { return nil }
+            return map(episode: episode, seriesOverride: series, importedDate: nil, qualityOverride: nil)
         }
     }
 
@@ -158,12 +205,18 @@ private extension SonarrClient {
         let episodeFile: EpisodeFileDTO?
     }
 
-    struct SeriesDTO: Decodable {
+    struct SeriesDTO: Decodable, Sendable {
+        let id: Int?
         let title: String?
         let monitored: Bool?
         let tvdbId: Int?
         let tmdbId: Int?
         let images: [ImageDTO]?
+        let statistics: SeriesStatisticsDTO?
+    }
+
+    struct SeriesStatisticsDTO: Decodable, Sendable {
+        let episodeFileCount: Int?
     }
 
     struct EpisodeFileDTO: Decodable {
@@ -179,7 +232,7 @@ private extension SonarrClient {
         let name: String?
     }
 
-    struct ImageDTO: Decodable {
+    struct ImageDTO: Decodable, Sendable {
         let coverType: String?
         let url: String?
         let remoteUrl: String?

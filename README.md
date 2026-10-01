@@ -97,7 +97,7 @@ widget logs appear only in Console.app, not in the app's Diagnostics screen. The
 
 All requests are read-only except Jellyfin authentication, which creates a session token. The clients currently use:
 
-- Sonarr v3: system status, imported history, and calendar
+- Sonarr v3: system status, imported history, calendar, and existing episodes by series
 - Radarr v3: system status, imported history, and calendar
 - Jellyfin: authentication, users, system info, and user-scoped items/UserData
 
@@ -141,7 +141,7 @@ Open the app's **Settings** tab.
    - sign in with username/password (the password is not stored; the returned access token is), or
    - enter an API token and use **Test Token**.
 4. Select the Jellyfin user whose watched state should drive the feed.
-5. Adjust the two feed windows if desired, then tap **Save**. *Recent imports* defaults to 0 (no date limit) and bounds Ready to Watch when set to a positive number: media imported by Sonarr or Radarr within that many days and not yet watched in Jellyfin. *Coming soon* defaults to 14 days and bounds Coming Soon: monitored releases within that many days. Step either down to 0 to remove its limit; unlimited Coming Soon looks a year ahead, and unlimited Ready to Watch is bounded only by the newest 250 imports per service.
+5. Adjust the two feed windows if desired, then tap **Save**. *Recent imports* defaults to 0 (no date limit) and bounds Ready to Watch when set to a positive number: media imported by Sonarr or Radarr within that many days and not yet watched in Jellyfin. *Coming soon* defaults to 14 days and bounds Coming Soon: monitored releases within that many days. Step either down to 0 to remove its limit; unlimited Coming Soon looks a year ahead. Sonarr also loads existing episode files, including manual library imports without a download-history entry; Radarr history is bounded by its newest 250 imports.
 6. Return to **WatchNext** and pull to refresh.
 
 ## Coming Soon and missing downloads
@@ -202,7 +202,7 @@ The `WatchNextTests` target covers movie/series/episode matching, watched filter
 
 ## Known limitations
 
-- Import history is capped at the newest 250 imported records per service per refresh.
+- Import history is capped at the newest 250 imported records per service per refresh. Sonarr also reads existing episode files using their file-added dates, so episodes outside this history page can still appear.
 - Jellyfin library loading currently uses a high single-page limit rather than pagination.
 - Queue/download models are reserved in the normalized model, but queue endpoint integration is not enabled in v1.
 - Artwork downloads are best-effort and cached; missing or protected upstream artwork falls back to a native placeholder.
