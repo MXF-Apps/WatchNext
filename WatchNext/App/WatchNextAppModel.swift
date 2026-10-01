@@ -48,7 +48,7 @@ final class WatchNextAppModel: ObservableObject {
     @Published var selectedJellyfinUserID = ""
     @Published var jellyfinStatus: ConnectionStatus = .idle
 
-    @Published var recentLookbackDays = 14
+    @Published var recentLookbackDays = ServiceConfiguration().recentLookbackDays
     @Published var futureWindowDays = 14
     /// Mirrors `ServiceConfiguration.demoMode`; change it through `setDemoMode`.
     @Published private(set) var demoMode = false

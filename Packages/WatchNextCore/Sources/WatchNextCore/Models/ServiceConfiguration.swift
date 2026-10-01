@@ -39,7 +39,7 @@ public struct ServiceConfiguration: Codable, Hashable, Sendable {
         radarrBaseURL: URL? = nil,
         jellyfinBaseURL: URL? = nil,
         jellyfinUserID: String? = nil,
-        recentLookbackDays: Int = 14,
+        recentLookbackDays: Int = 0,
         futureWindowDays: Int = 14,
         demoMode: Bool = false
     ) {

@@ -141,7 +141,7 @@ Open the app's **Settings** tab.
    - sign in with username/password (the password is not stored; the returned access token is), or
    - enter an API token and use **Test Token**.
 4. Select the Jellyfin user whose watched state should drive the feed.
-5. Adjust the two feed windows if desired, then tap **Save**. *Recent imports* bounds Ready to Watch: media imported by Sonarr or Radarr within that many days and not yet watched in Jellyfin. *Coming soon* bounds Coming Soon: monitored releases within that many days. Step either down to 0 to remove its limit; unlimited Coming Soon looks a year ahead, and unlimited Ready to Watch is bounded only by the newest 250 imports per service.
+5. Adjust the two feed windows if desired, then tap **Save**. *Recent imports* defaults to 0 (no date limit) and bounds Ready to Watch when set to a positive number: media imported by Sonarr or Radarr within that many days and not yet watched in Jellyfin. *Coming soon* defaults to 14 days and bounds Coming Soon: monitored releases within that many days. Step either down to 0 to remove its limit; unlimited Coming Soon looks a year ahead, and unlimited Ready to Watch is bounded only by the newest 250 imports per service.
 6. Return to **WatchNext** and pull to refresh.
 
 ## Coming Soon and missing downloads

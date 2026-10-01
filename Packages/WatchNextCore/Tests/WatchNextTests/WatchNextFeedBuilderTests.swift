@@ -48,7 +48,7 @@ struct WatchNextFeedBuilderTests {
         #expect(feed.ready.isEmpty)
     }
 
-    @Test("A recent window of 0 disables the import-date cutoff")
+    @Test("The default recent window disables the import-date cutoff")
     func unlimitedRecentWindow() throws {
         let fixture = try FixtureSnapshot.load()
         let monthsLater = ISO8601DateFormatter().date(from: "2026-12-01T12:00:00Z")!
@@ -61,7 +61,7 @@ struct WatchNextFeedBuilderTests {
 
         let unlimited = WatchNextFeedBuilder().build(
             snapshot: fixture.sourceSnapshot,
-            configuration: ServiceConfiguration(recentLookbackDays: 0),
+            configuration: ServiceConfiguration(),
             now: monthsLater
         )
         #expect(unlimited.ready.map(\.id) == ["movie:20", "episode:105"])
