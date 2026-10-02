@@ -39,13 +39,33 @@ public struct MediaMatcher: Sendable {
            let match = matchingSeries.first(where: {
                providerID("Tvdb", in: $0.providerIDs) == tvdbEpisodeID
            }) {
+            logEpisodeMatch(episode, match: match, candidates: matchingSeries)
             return match
         }
         let fallback = matchingSeries.first {
             $0.seasonNumber == episode.seasonNumber && $0.episodeNumber == episode.episodeNumber
         }
         logFailureIfNeeded(fallback == nil, source: "Sonarr", id: episode.id)
+        logEpisodeMatch(episode, match: fallback, candidates: matchingSeries)
         return fallback
+    }
+
+    private func logEpisodeMatch(
+        _ episode: SonarrEpisode,
+        match: JellyfinMediaItem?,
+        candidates: [JellyfinMediaItem]
+    ) {
+        #if DEBUG
+        guard episode.hasFile else { return }
+        let numbers = Set(candidates.map {
+            "S\($0.seasonNumber.map(String.init) ?? "?")E\($0.episodeNumber.map(String.init) ?? "?")"
+        }).sorted().prefix(30).joined(separator: ",")
+        let result = match.map { "matched, watched=\($0.isPlayed)" } ?? "unmatched"
+        logger.debug(
+            "Sonarr series \(episode.seriesID), item \(episode.id), S\(episode.seasonNumber)E\(episode.episodeNumber): \(result); Jellyfin series candidates=\(candidates.count), numbers=[\(numbers)].",
+            category: "Matching"
+        )
+        #endif
     }
 
     private func providerID(_ name: String, in identifiers: [String: String]) -> String? {

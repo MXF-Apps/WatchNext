@@ -102,12 +102,22 @@ public struct SonarrClient: SonarrServicing {
                 .init(name: "includeEpisodeFile", value: "true")
             ]
         )
-        return try JSONDecoder().decode([EpisodeDTO].self, from: data).compactMap { episode in
+        let episodes = try JSONDecoder().decode([EpisodeDTO].self, from: data)
+        let existing = episodes.compactMap { episode -> SonarrEpisode? in
             guard episode.hasFile == true,
                   let date = DateCoding.parse(episode.episodeFile?.dateAdded),
                   date >= recentSince else { return nil }
             return map(episode: episode, seriesOverride: series, importedDate: nil, qualityOverride: nil)
         }
+        #if DEBUG
+        let files = episodes.filter { $0.hasFile == true }
+        let dated = files.filter { DateCoding.parse($0.episodeFile?.dateAdded) != nil }
+        logger.debug(
+            "Sonarr series \(seriesID): \(files.count) episodes with files, \(dated.count) with valid file dates, \(existing.count) inside the recent window.",
+            category: "Sonarr"
+        )
+        #endif
+        return existing
     }
 
     private func get(path: String, queryItems: [URLQueryItem] = []) async throws -> Data {

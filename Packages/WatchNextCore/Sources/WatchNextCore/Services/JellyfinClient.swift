@@ -74,6 +74,14 @@ public struct JellyfinClient: JellyfinServicing {
             let seriesProviders = Dictionary(
                 uniqueKeysWithValues: seriesPage.items.map { ($0.id, $0.providerIds ?? [:]) }
             )
+            #if DEBUG
+            let episodeCount = mediaPage.items.filter { $0.type == "Episode" }.count
+            let missingSeriesNames = mediaPage.items.filter { $0.type == "Episode" && $0.seriesName == nil }.count
+            logger.debug(
+                "Jellyfin library: \(seriesPage.items.count) series, \(episodeCount) episodes, \(missingSeriesNames) episodes without a series name.",
+                category: "Jellyfin"
+            )
+            #endif
             return mediaPage.items.compactMap { item in
                 map(item: item, seriesProviders: seriesProviders)
             }
