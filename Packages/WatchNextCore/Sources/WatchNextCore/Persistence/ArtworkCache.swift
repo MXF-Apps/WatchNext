@@ -2,9 +2,14 @@ import Foundation
 
 public actor ArtworkCache: ArtworkCaching {
     private let transport: any HTTPTransport
+    private let fileURL: @Sendable (String) -> URL?
 
-    public init(transport: any HTTPTransport = URLSessionTransport()) {
+    public init(
+        transport: any HTTPTransport = URLSessionTransport(),
+        fileURL: @escaping @Sendable (String) -> URL? = { ArtworkLocation.fileURL(for: $0) }
+    ) {
         self.transport = transport
+        self.fileURL = fileURL
     }
 
     public func cacheArtwork(
@@ -12,12 +17,15 @@ public actor ArtworkCache: ArtworkCaching {
         configuration: ServiceConfiguration,
         credentials: [CredentialKey: String]
     ) async {
-        let candidates = Array((feed.ready + feed.comingSoon).prefix(16))
+        // Cache the surfaced episode, which can fall outside the first sixteen
+        // raw imports when a whole season arrives at once. Cover every row.
+        let displayed = feed.collapsingSeasons()
+        let candidates = displayed.ready + displayed.comingSoon
         for item in candidates {
             guard
                 let remoteURL = item.artworkURL,
                 let cacheKey = item.artworkCacheKey,
-                let fileURL = ArtworkLocation.fileURL(for: cacheKey),
+                let fileURL = fileURL(cacheKey),
                 FileManager.default.fileExists(atPath: fileURL.path()) == false
             else { continue }
 

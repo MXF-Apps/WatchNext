@@ -77,7 +77,7 @@ public struct WatchNextFeedBuilder: FeedBuilding {
                 title: jellyfin.name.isEmpty ? episode.episodeTitle : jellyfin.name
             ),
             artworkURL: jellyfin.artworkURL ?? episode.artworkURL,
-            artworkCacheKey: "jellyfin-\(jellyfin.id)",
+            artworkCacheKey: "jellyfin-\(jellyfin.artworkID ?? jellyfin.id)",
             availability: .ready,
             releaseDate: episode.airDate,
             importedDate: importedDate,

@@ -138,6 +138,7 @@ def jellyfin_items(include):
     if "Series" in include:
         for show in SHOWS:
             items.append({"Id": f"series-{show['id']}", "Type": "Series", "Name": show["title"],
+                          "ImageTags": {"Primary": show["slug"]},
                           "ProviderIds": {"Tvdb": str(show["tvdb"])}})
     if "Episode" in include:
         for show in SHOWS:
@@ -160,6 +161,7 @@ def jellyfin_items(include):
             if progress:
                 user["PlayedPercentage"] = progress * 100
             items.append({"Id": f"movie-{mid}", "Type": "Movie", "Name": title, "ProductionYear": year,
+                          "ImageTags": {"Primary": slug},
                           "ProviderIds": {"Tmdb": str(tmdb), "Imdb": f"tt{9000000 + mid}"}, "UserData": user})
     return {"Items": items}
 

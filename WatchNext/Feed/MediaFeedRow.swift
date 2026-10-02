@@ -4,11 +4,12 @@ import WatchNextCore
 
 struct MediaFeedRow: View {
     let item: MediaFeedItem
+    @EnvironmentObject private var model: WatchNextAppModel
     @Environment(\.palette) private var palette
 
     var body: some View {
         HStack(alignment: .top) {
-            CachedArtworkView(cacheKey: item.artworkCacheKey)
+            CachedArtworkView(cacheKey: item.artworkCacheKey, refreshDate: model.feed.lastSuccessfulRefresh)
             VStack(alignment: .leading) {
                 Text(item.title)
                     .font(.headline)

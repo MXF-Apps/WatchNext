@@ -74,6 +74,7 @@ public struct JellyfinClient: JellyfinServicing {
             let seriesProviders = Dictionary(
                 uniqueKeysWithValues: seriesPage.items.map { ($0.id, $0.providerIds ?? [:]) }
             )
+            let seriesPosterIDs = Set(seriesPage.items.filter { $0.imageTags?["Primary"] != nil }.map(\.id))
             #if DEBUG
             let episodeCount = mediaPage.items.filter { $0.type == "Episode" }.count
             let missingSeriesNames = mediaPage.items.filter { $0.type == "Episode" && $0.seriesName == nil }.count
@@ -83,7 +84,7 @@ public struct JellyfinClient: JellyfinServicing {
             )
             #endif
             return mediaPage.items.compactMap { item in
-                map(item: item, seriesProviders: seriesProviders)
+                map(item: item, seriesProviders: seriesProviders, seriesPosterIDs: seriesPosterIDs)
             }
         } catch let error as DecodingError {
             logger.error("Could not decode Jellyfin library.", error: error, category: "Jellyfin")
@@ -129,7 +130,8 @@ public struct JellyfinClient: JellyfinServicing {
 
     private func map(
         item: ItemDTO,
-        seriesProviders: [String: [String: String]]
+        seriesProviders: [String: [String: String]],
+        seriesPosterIDs: Set<String>
     ) -> JellyfinMediaItem? {
         let kind: MediaKind
         switch item.type {
@@ -138,6 +140,14 @@ public struct JellyfinClient: JellyfinServicing {
         default: return nil
         }
         let progress = item.userData?.playedPercentage.map { min(max($0 / 100, 0), 1) }
+        let artworkID: String?
+        if item.imageTags?["Primary"] != nil {
+            artworkID = item.id
+        } else if let seriesID = item.seriesId, seriesPosterIDs.contains(seriesID) {
+            artworkID = seriesID
+        } else {
+            artworkID = nil
+        }
         return JellyfinMediaItem(
             id: item.id,
             kind: kind,
@@ -150,8 +160,9 @@ public struct JellyfinClient: JellyfinServicing {
             playbackProgress: progress,
             providerIDs: item.providerIds ?? [:],
             seriesProviderIDs: item.seriesId.flatMap { seriesProviders[$0] } ?? [:],
-            artworkURL: imageURL(for: item.id),
-            fileName: MediaFileName.from(path: item.path)
+            artworkURL: artworkID.flatMap { imageURL(for: $0) },
+            fileName: MediaFileName.from(path: item.path),
+            artworkID: artworkID
         )
     }
 
@@ -218,6 +229,7 @@ private extension JellyfinClient {
         let providerIds: [String: String]?
         let userData: UserDataDTO?
         let path: String?
+        let imageTags: [String: String]?
 
         enum CodingKeys: String, CodingKey {
             case id = "Id"
@@ -231,6 +243,7 @@ private extension JellyfinClient {
             case providerIds = "ProviderIds"
             case userData = "UserData"
             case path = "Path"
+            case imageTags = "ImageTags"
         }
     }
 

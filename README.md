@@ -105,6 +105,8 @@ DTOs intentionally decode only the fields WatchNext needs, so unrelated server-s
 
 Episodes match by series identity and episode provider ID or season/episode numbers. When Jellyfin lacks episode numbers, WatchNext can match an exact, unique filename within the series. Duplicate filenames and conflicting known numbers are rejected. Only the filename is retained from server file paths.
 
+Artwork caching covers the displayed rows after season folding. Episodes without their own Jellyfin image use the series poster when available, with Sonarr artwork as a further fallback.
+
 ## Xcode capabilities and signing
 
 For both `WatchNext` and `WatchNextWidget`:

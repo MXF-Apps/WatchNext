@@ -3,7 +3,13 @@ import WatchNextCore
 
 struct CachedArtworkView: View {
     let cacheKey: String?
+    var refreshDate: Date? = nil
     @State private var data: Data?
+
+    private struct LoadID: Hashable {
+        let cacheKey: String?
+        let refreshDate: Date?
+    }
 
     var body: some View {
         Group {
@@ -24,8 +30,11 @@ struct CachedArtworkView: View {
         .frame(width: 56, height: 80)
         .background(.quaternary)
         .clipShape(.rect(cornerRadius: 8))
-        .task(id: cacheKey) {
-            guard let cacheKey else { return }
+        .task(id: LoadID(cacheKey: cacheKey, refreshDate: refreshDate)) {
+            guard let cacheKey else {
+                data = nil
+                return
+            }
             data = await ArtworkDataStore.shared.data(for: cacheKey)
         }
     }
