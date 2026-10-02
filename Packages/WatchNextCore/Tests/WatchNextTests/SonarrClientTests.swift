@@ -18,14 +18,15 @@ struct SonarrClientTests {
         #expect(episodes.allSatisfy { $0.monitored == false })
         #expect(episodes.allSatisfy { $0.hasFile })
         #expect(episodes.first { $0.id == 106 }?.quality == "WEBDL-1080p")
+        #expect(episodes.first { $0.id == 106 }?.fileName == "Copper - 02.mkv")
 
         // Episode 1 is watched; the season must surface episode 2 instead.
         let library = [105, 106, 109].map { id in
             JellyfinMediaItem(
                 id: "jf-\(id)", kind: .episode, name: "Episode \(id)",
-                seriesName: "Another localized title", seasonNumber: 1,
-                episodeNumber: id - 104, isPlayed: id == 105,
-                seriesProviderIDs: ["Tvdb": "70010"]
+                seriesName: "Another localized title", isPlayed: id == 105,
+                seriesProviderIDs: ["Tvdb": "70010"],
+                fileName: "Copper - 0\(id - 104).mkv"
             )
         }
         let feed = WatchNextFeedBuilder().build(
@@ -58,6 +59,7 @@ struct SonarrClientTests {
         let duplicates = episodes.filter { $0.id == 106 }
         #expect(duplicates.count == 1)
         #expect(duplicates.first?.importedDate == DateCoding.parse("2026-10-01T12:00:00Z"))
+        #expect(duplicates.first?.fileName == "Copper - 02.mkv")
     }
 
     @Test("Library request failures propagate instead of silently dropping manual imports")
@@ -127,15 +129,16 @@ private actor SonarrLibraryTransport: HTTPTransport {
                 response = """
                 [{"id":105,"seriesId":10,"seasonNumber":1,"episodeNumber":1,"monitored":false,
                   "hasFile":true,"airDateUtc":"2007-04-01T12:00:00Z",
-                  "episodeFile":{"dateAdded":"2026-09-30T12:00:00Z"}},
+                  "episodeFile":{"dateAdded":"2026-09-30T12:00:00Z","relativePath":"Season 1/Copper - 01.mkv"}},
                  {"id":106,"seriesId":10,"seasonNumber":1,"episodeNumber":2,"monitored":false,
                   "hasFile":true,"airDateUtc":"2007-04-08T12:00:00Z",
                   "episodeFile":{"dateAdded":"2026-09-30T12:00:00Z",
+                    "relativePath":"Season 1/Copper - 02.mkv",
                     "quality":{"quality":{"name":"WEBDL-1080p"}}}},
                  {"id":107,"seriesId":10,"seasonNumber":1,"episodeNumber":3,"hasFile":false},
                  {"id":108,"seriesId":10,"seasonNumber":1,"episodeNumber":4,"hasFile":true},
                  {"id":109,"seriesId":10,"seasonNumber":1,"episodeNumber":5,"hasFile":true,
-                  "episodeFile":{"dateAdded":"2026-08-01T12:00:00Z"}}]
+                  "episodeFile":{"dateAdded":"2026-08-01T12:00:00Z","relativePath":"Season 1/Copper - 05.mkv"}}]
                 """
             }
         default: throw NetworkError.invalidResponse

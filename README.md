@@ -103,6 +103,8 @@ All requests are read-only except Jellyfin authentication, which creates a sessi
 
 DTOs intentionally decode only the fields WatchNext needs, so unrelated server-side changes do not break parsing. Use the Settings connection tests against your installed versions and add captured, sanitized fixtures under `Packages/WatchNextCore/Tests/WatchNextTests/Fixtures` if a server response differs.
 
+Episodes match by series identity and episode provider ID or season/episode numbers. When Jellyfin lacks episode numbers, WatchNext can match an exact, unique filename within the series. Duplicate filenames and conflicting known numbers are rejected. Only the filename is retained from server file paths.
+
 ## Xcode capabilities and signing
 
 For both `WatchNext` and `WatchNextWidget`:

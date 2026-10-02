@@ -161,7 +161,8 @@ public struct SonarrClient: SonarrServicing {
             tvdbSeriesID: series?.tvdbId.map(String.init),
             tvdbEpisodeID: episode.tvdbId.map(String.init),
             tmdbSeriesID: series?.tmdbId.map(String.init),
-            artworkURL: artworkURL(from: series?.images)
+            artworkURL: artworkURL(from: series?.images),
+            fileName: MediaFileName.from(path: episode.episodeFile?.relativePath ?? episode.episodeFile?.path)
         )
     }
 
@@ -177,7 +178,15 @@ public struct SonarrClient: SonarrServicing {
     private func deduplicate(_ episodes: [SonarrEpisode]) -> [SonarrEpisode] {
         var byID: [Int: SonarrEpisode] = [:]
         for episode in episodes {
-            if let existing = byID[episode.id], existing.importedDate != nil { continue }
+            if var existing = byID[episode.id], existing.importedDate != nil {
+                // History often omits episodeFile; retain the current file identity
+                // from the library request without replacing the import timestamp.
+                if existing.fileName == nil {
+                    existing.fileName = episode.fileName
+                    byID[episode.id] = existing
+                }
+                continue
+            }
             byID[episode.id] = episode
         }
         return Array(byID.values)
@@ -232,6 +241,8 @@ private extension SonarrClient {
     struct EpisodeFileDTO: Decodable {
         let dateAdded: String?
         let quality: QualityWrapperDTO?
+        let relativePath: String?
+        let path: String?
     }
 
     struct QualityWrapperDTO: Decodable {

@@ -13,6 +13,7 @@ public struct JellyfinMediaItem: Codable, Hashable, Sendable {
     public let providerIDs: [String: String]
     public let seriesProviderIDs: [String: String]
     public let artworkURL: URL?
+    public let fileName: String?
 
     public init(
         id: String,
@@ -26,7 +27,8 @@ public struct JellyfinMediaItem: Codable, Hashable, Sendable {
         playbackProgress: Double? = nil,
         providerIDs: [String: String] = [:],
         seriesProviderIDs: [String: String] = [:],
-        artworkURL: URL? = nil
+        artworkURL: URL? = nil,
+        fileName: String? = nil
     ) {
         self.id = id
         self.kind = kind
@@ -40,5 +42,6 @@ public struct JellyfinMediaItem: Codable, Hashable, Sendable {
         self.providerIDs = providerIDs
         self.seriesProviderIDs = seriesProviderIDs
         self.artworkURL = artworkURL
+        self.fileName = fileName
     }
 }

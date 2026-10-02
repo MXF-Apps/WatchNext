@@ -16,6 +16,7 @@ public struct SonarrEpisode: Codable, Hashable, Sendable {
     public let tvdbEpisodeID: String?
     public let tmdbSeriesID: String?
     public let artworkURL: URL?
+    public internal(set) var fileName: String?
 
     public init(
         id: Int,
@@ -32,7 +33,8 @@ public struct SonarrEpisode: Codable, Hashable, Sendable {
         tvdbSeriesID: String?,
         tvdbEpisodeID: String?,
         tmdbSeriesID: String?,
-        artworkURL: URL?
+        artworkURL: URL?,
+        fileName: String? = nil
     ) {
         self.id = id
         self.seriesID = seriesID
@@ -49,5 +51,6 @@ public struct SonarrEpisode: Codable, Hashable, Sendable {
         self.tvdbEpisodeID = tvdbEpisodeID
         self.tmdbSeriesID = tmdbSeriesID
         self.artworkURL = artworkURL
+        self.fileName = fileName
     }
 }

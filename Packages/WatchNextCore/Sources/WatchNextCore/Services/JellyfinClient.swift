@@ -95,7 +95,7 @@ public struct JellyfinClient: JellyfinServicing {
         [
             .init(name: "Recursive", value: "true"),
             .init(name: "IncludeItemTypes", value: includeItemTypes),
-            .init(name: "Fields", value: "ProviderIds,UserData,ProductionYear"),
+            .init(name: "Fields", value: "ProviderIds,UserData,ProductionYear,Path"),
             .init(name: "EnableUserData", value: "true"),
             .init(name: "ImageTypeLimit", value: "1"),
             .init(name: "EnableImageTypes", value: "Primary"),
@@ -150,7 +150,8 @@ public struct JellyfinClient: JellyfinServicing {
             playbackProgress: progress,
             providerIDs: item.providerIds ?? [:],
             seriesProviderIDs: item.seriesId.flatMap { seriesProviders[$0] } ?? [:],
-            artworkURL: imageURL(for: item.id)
+            artworkURL: imageURL(for: item.id),
+            fileName: MediaFileName.from(path: item.path)
         )
     }
 
@@ -216,6 +217,7 @@ private extension JellyfinClient {
         let indexNumber: Int?
         let providerIds: [String: String]?
         let userData: UserDataDTO?
+        let path: String?
 
         enum CodingKeys: String, CodingKey {
             case id = "Id"
@@ -228,6 +230,7 @@ private extension JellyfinClient {
             case indexNumber = "IndexNumber"
             case providerIds = "ProviderIds"
             case userData = "UserData"
+            case path = "Path"
         }
     }
 

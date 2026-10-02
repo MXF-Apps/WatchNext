@@ -42,9 +42,19 @@ public struct MediaMatcher: Sendable {
             logEpisodeMatch(episode, match: match, candidates: matchingSeries)
             return match
         }
-        let fallback = matchingSeries.first {
+        let numbered = matchingSeries.first {
             $0.seasonNumber == episode.seasonNumber && $0.episodeNumber == episode.episodeNumber
         }
+        // Some manually imported files have no Jellyfin episode metadata. An
+        // exact, unique filename within the series still identifies the file.
+        // Preserve existing provider/number matching and reject known conflicts.
+        let fileMatches = matchingSeries.filter {
+            episode.hasFile && episode.fileName?.isEmpty == false
+                && $0.fileName == episode.fileName
+                && ($0.seasonNumber == nil || $0.seasonNumber == episode.seasonNumber)
+                && ($0.episodeNumber == nil || $0.episodeNumber == episode.episodeNumber)
+        }
+        let fallback = numbered ?? (fileMatches.count == 1 ? fileMatches.first : nil)
         logFailureIfNeeded(fallback == nil, source: "Sonarr", id: episode.id)
         logEpisodeMatch(episode, match: fallback, candidates: matchingSeries)
         return fallback
