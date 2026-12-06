@@ -47,7 +47,12 @@ Then point the app at `http://127.0.0.1:8989`, `http://127.0.0.1:7878` and `http
 
 ## Support the project
 
-WatchNext is a spare-time project. If it saves you a trip to three web UIs every evening, you can sponsor it through the button at the top of this page. Bug reports and pull requests are just as welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and [SUPPORT.md](SUPPORT.md).
+WatchNext is a spare-time project. If it saves you a trip to three web UIs every evening, you can support its development:
+
+- [Support WatchNext on Ko-fi](https://ko-fi.com/mxf_apps)
+- [Support WatchNext on Liberapay](https://liberapay.com/MXF-Apps/)
+
+Bug reports and pull requests are just as welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SUPPORT.md](SUPPORT.md).
 
 ## Privacy
 
