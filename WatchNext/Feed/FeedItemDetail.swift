@@ -18,18 +18,19 @@ struct FeedItemDetail: View {
                 .foregroundStyle(palette.ready)
                 .accessibilityElement(children: .combine)
             } else if item.isAwaitingDownload, let releaseDate = item.releaseDate {
+                let age = ReleaseAge.label(since: releaseDate) ?? releaseDate.formatted(.relative(presentation: .named))
                 HStack(spacing: 4) {
                     Image(systemName: "magnifyingglass")
                     Text(item.kind == .movie
-                        ? LocalizedStringResource.mediaReleaseMovieLabel(time: releaseDate.formatted(.relative(presentation: .named)))
-                        : .mediaReleaseEpisodeLabel(time: releaseDate.formatted(.relative(presentation: .named))))
+                        ? LocalizedStringResource.mediaReleaseMovieLabel(time: age)
+                        : .mediaReleaseEpisodeLabel(time: age))
                 }
                 .fontWeight(.semibold)
                 .foregroundStyle(palette.released)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(String(localized: item.kind == .movie
-                    ? .mediaReleaseMovieAccessibilityLabel(time: releaseDate.formatted(.relative(presentation: .named)))
-                    : .mediaReleaseEpisodeAccessibilityLabel(time: releaseDate.formatted(.relative(presentation: .named)))))
+                    ? .mediaReleaseMovieAccessibilityLabel(time: age)
+                    : .mediaReleaseEpisodeAccessibilityLabel(time: age)))
             } else if let releaseDate = item.releaseDate {
                 HStack(spacing: 4) {
                     Image(systemName: "calendar")

@@ -44,11 +44,13 @@ struct WidgetItemStatus: View {
 }
 
 extension MediaFeedItem {
-    /// Full: "in 6 days", "in 22 hours", "2 hours ago" — never weeks or months.
-    /// Short: "6d", "22h", "30m", or "now" within half a minute either way; past
-    /// dates read the same as future ones and rely on the row's magnifier.
+    /// Full: "in 6 days", "in 22 hours", "2 hours ago", or a single larger unit for older releases.
+    /// Short labels omit direction and use the magnifier to identify past releases.
     func relativeReleaseText(_ format: WidgetHintFormat, now: Date = .now) -> String? {
         guard let releaseDate else { return nil }
+        if let age = ReleaseAge.label(since: releaseDate, now: now, compact: format == .short) {
+            return age
+        }
         switch format {
         case .full:
             return releaseDate.formatted(
