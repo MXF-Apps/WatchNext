@@ -73,24 +73,35 @@ struct WidgetSectionView: View {
     }
 }
 
-/// Error hint and refresh button for a section title line.
+/// Refresh time and controls shared by the widget header and divider.
 struct WidgetSectionAccessories: View {
     @Environment(\.palette) private var palette
     let feed: WatchNextFeed
 
     var body: some View {
-        if feed.lastRefreshError != nil {
-            Image(systemName: "wifi.exclamationmark")
-                .font(.caption2)
-                .foregroundStyle(palette.alert)
-                .accessibilityLabel(String(localized: .widgetRefreshErrorAccessibilityLabel))
+        HStack(spacing: 3) {
+            if let updated = feed.lastSuccessfulRefresh {
+                Text(updated, format: .dateTime.hour().minute())
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .accessibilityLabel(Text(.widgetRefreshUpdatedAccessibilityLabel))
+                    .accessibilityValue(Text(updated, format: .dateTime.month().day().hour().minute()))
+            }
+            if feed.lastRefreshError != nil {
+                Image(systemName: "wifi.exclamationmark")
+                    .font(.caption2)
+                    .foregroundStyle(palette.alert)
+                    .accessibilityLabel(String(localized: .widgetRefreshErrorAccessibilityLabel))
+            }
+            Button(intent: WatchNextRefreshIntent()) {
+                Image(systemName: "arrow.clockwise")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(feed.lastRefreshError == nil ? AnyShapeStyle(.secondary) : AnyShapeStyle(palette.alert))
+                    .accessibilityLabel(String(localized: .widgetRefreshButtonAccessibilityLabel))
+            }
+            .buttonStyle(.plain)
         }
-        Button(intent: WatchNextRefreshIntent()) {
-            Image(systemName: "arrow.clockwise")
-                .font(.caption2.weight(.semibold))
-                .foregroundStyle(feed.lastRefreshError == nil ? AnyShapeStyle(.secondary) : AnyShapeStyle(palette.alert))
-                .accessibilityLabel(String(localized: .widgetRefreshButtonAccessibilityLabel))
-        }
-        .buttonStyle(.plain)
+        .fixedSize(horizontal: true, vertical: false)
     }
 }

@@ -31,13 +31,7 @@ struct WidgetPlainLayout: View {
                         overflow(readyOverflow, arrow: "arrow.up", color: palette.ready, arrowFirst: true)
                     }
                     line
-                    Button(intent: WatchNextRefreshIntent()) {
-                        Image(systemName: "arrow.clockwise")
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(entry.feed.lastRefreshError == nil ? AnyShapeStyle(.secondary) : AnyShapeStyle(palette.alert))
-                            .accessibilityLabel(String(localized: .widgetRefreshButtonAccessibilityLabel))
-                    }
-                    .buttonStyle(.plain)
+                    WidgetSectionAccessories(feed: entry.feed)
                     line
                     if comingOverflow > 0 {
                         overflow(comingOverflow, arrow: "arrow.down", color: palette.upcoming, arrowFirst: false)
