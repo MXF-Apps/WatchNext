@@ -48,8 +48,8 @@ struct WidgetItemRow: View {
             case .compact:
                 VStack(alignment: .leading, spacing: 1) {
                     title(fixed: false)
-                    if compactBase != nil || item.collapsedEpisodesBadge != nil {
-                        secondary(compactBase, badge: item.collapsedEpisodesBadge, color: hintColor, leadingSymbol: awaitingSymbol)
+                    if compactBase != nil || item.collapsedBadge != nil {
+                        secondary(compactBase, badge: item.collapsedBadge, color: hintColor, leadingSymbol: awaitingSymbol)
                     }
                 }
                 .accessibilityElement(children: .combine)
@@ -78,6 +78,9 @@ struct WidgetItemRow: View {
         if let count = item.collapsedEpisodeCount {
             parts.append(String(localized: .mediaSeasonAdditionalEpisodesAccessibilityLabel(count: count)))
         }
+        if let seasons = item.collapsedSeasonsDescription {
+            parts.append(seasons)
+        }
         return parts.joined(separator: ", ")
     }
 
@@ -89,7 +92,7 @@ struct WidgetItemRow: View {
     /// the folded-season count and an upcoming row's time are never dropped.
     @ViewBuilder
     private var denseBody: some View {
-        let badge = item.collapsedEpisodesBadge
+        let badge = item.collapsedBadge
         let fullDetail = denseDetail
         let essentialDetail = isUpcoming ? denseDetail : nil
         ViewThatFits(in: .horizontal) {
@@ -131,8 +134,9 @@ struct WidgetItemRow: View {
         secondary(text, badge: nil, color: color, leadingSymbol: leadingSymbol)
     }
 
-    /// Secondary text with an optional bold, tinted folded-season badge ("×6")
-    /// so the count stands apart from the episode details around it.
+    /// Secondary text with an optional bold, tinted folded badge ("×6", or
+    /// "×6 +2S" for a grouped series) so the count stands apart from the
+    /// episode details around it.
     private func secondary(_ text: String?, badge: String?, color: Color = .secondary, leadingSymbol: String? = nil) -> some View {
         HStack(spacing: 3) {
             if let leadingSymbol {

@@ -36,9 +36,10 @@ struct WidgetItemStatus: View {
         }
     }
 
-    /// Appends a bold, tinted "and N more" when the row stands in for a whole season.
+    /// Appends a bold, tinted "and N more" when the row stands in for a whole
+    /// season, with "+N seasons" when it stands in for a grouped series.
     private func joined(_ text: String) -> Text {
-        guard let more = item.collapsedEpisodesDescription else { return Text(text) }
+        guard let more = item.collapsedDescription else { return Text(text) }
         return Text(text) + Text(verbatim: " · ") + Text(more).bold().foregroundStyle(palette.emphasis)
     }
 }

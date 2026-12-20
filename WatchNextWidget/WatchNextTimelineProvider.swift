@@ -41,11 +41,11 @@ struct WatchNextTimelineProvider: AppIntentTimelineProvider {
             "Building entry for \(context): density \(configuration.rowDensity.rawValue) (raw \"\(configuration.density ?? "nil")\"), kind \(configuration.kindFilter.rawValue) (raw \"\(configuration.kind ?? "nil")\"), artwork \(configuration.showsArtwork), titles \(configuration.showsSectionTitles).",
             category: "Widget"
         )
-        // Hidden entries live in the App Group, so the widget honors the same list as the app.
+        // Hidden entries and grouped series live in the App Group, so the widget honors what the app saved.
         let feed = feed
             .hiding(await WatchNextDependencies.live.hiddenItemStore.hidden())
             .filtering(configuration.kindFilter)
-            .collapsingSeasons()
+            .collapsingSeasons(groupingSeries: await WatchNextDependencies.live.groupedSeriesStore.seriesIDs())
         var artwork: [String: Data] = [:]
         // Only the large family draws artwork, up to 8 ready + 4 upcoming rows.
         for item in feed.ready.prefix(8) + feed.comingSoon.prefix(4) {
