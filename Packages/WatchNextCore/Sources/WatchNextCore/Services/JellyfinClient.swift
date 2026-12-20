@@ -3,19 +3,19 @@ import Foundation
 public struct JellyfinClient: JellyfinServicing {
     private let baseURL: URL
     private let accessToken: String
-    private let transport: any HTTPTransport
     private let deviceID: String
+    private let transport: any HTTPTransport
 
     public init(
         baseURL: URL,
         accessToken: String,
-        transport: any HTTPTransport = URLSessionTransport(),
-        deviceID: String = "watchnext-ios"
+        deviceID: String,
+        transport: any HTTPTransport = URLSessionTransport()
     ) {
         self.baseURL = baseURL
         self.accessToken = accessToken
-        self.transport = transport
         self.deviceID = deviceID
+        self.transport = transport
     }
 
     public func testConnection() async throws -> ServiceHealth {

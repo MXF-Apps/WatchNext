@@ -11,7 +11,8 @@ struct JellyfinClientTests {
     func unnumberedEpisode(path: String) async throws {
         let transport = JellyfinFileTransport(path: path)
         let client = JellyfinClient(
-            baseURL: URL(string: "https://example.test")!, accessToken: "test-token", transport: transport
+            baseURL: URL(string: "https://example.test")!, accessToken: "test-token",
+            deviceID: "test-device", transport: transport
         )
         let library = try await client.fetchLibrary(userID: "test-user")
         let item = try #require(library.first)
@@ -28,7 +29,7 @@ struct JellyfinClientTests {
     @Test("An episode without artwork uses the series poster", arguments: [false, true])
     func seriesPosterFallback(episodeHasImage: Bool) async throws {
         let client = JellyfinClient(
-            baseURL: URL(string: "https://example.test")!, accessToken: "test-token",
+            baseURL: URL(string: "https://example.test")!, accessToken: "test-token", deviceID: "test-device",
             transport: JellyfinFileTransport(path: "episode.mkv", seriesHasImage: true, episodeHasImage: episodeHasImage)
         )
         let item = try #require(try await client.fetchLibrary(userID: "test-user").first)
@@ -40,7 +41,7 @@ struct JellyfinClientTests {
     @Test("Missing Jellyfin images leave room for Sonarr artwork")
     func absentImages() async throws {
         let client = JellyfinClient(
-            baseURL: URL(string: "https://example.test")!, accessToken: "test-token",
+            baseURL: URL(string: "https://example.test")!, accessToken: "test-token", deviceID: "test-device",
             transport: JellyfinFileTransport(path: "episode.mkv")
         )
         let item = try #require(try await client.fetchLibrary(userID: "test-user").first)

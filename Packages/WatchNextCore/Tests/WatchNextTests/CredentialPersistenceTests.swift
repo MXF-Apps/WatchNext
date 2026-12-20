@@ -68,6 +68,40 @@ struct CredentialPersistenceTests {
         #expect(values.count == 1)
     }
 
+    @Test("Each installation gets its own Jellyfin device identifier")
+    func deviceIdentifierIsPerInstallation() async throws {
+        let firstInstallation = KeychainCredentialStore(vault: InMemorySecretVault())
+        let secondInstallation = KeychainCredentialStore(vault: InMemorySecretVault())
+
+        let first = try await firstInstallation.jellyfinDeviceID()
+        let repeated = try await firstInstallation.jellyfinDeviceID()
+        let second = try await secondInstallation.jellyfinDeviceID()
+        #expect(first == repeated)
+        #expect(first != second)
+
+        try await firstInstallation.removeAll()
+        let afterErase = try await firstInstallation.jellyfinDeviceID()
+        #expect(afterErase != first)
+    }
+
+    @Test("Jellyfin sign-in and later requests present the stored device identifier")
+    func jellyfinRequestsPresentDeviceIdentifier() async throws {
+        let store = KeychainCredentialStore(vault: InMemorySecretVault())
+        let transport = JellyfinRecordingTransport()
+        let service = WatchNextConnectionService(credentialStore: store, transport: transport)
+        let baseURL = try #require(URL(string: "https://jellyfin.example"))
+
+        _ = try await service.authenticateJellyfin(baseURL: baseURL, username: "watcher", password: "not-persisted")
+        _ = try await service.fetchJellyfinUsers(baseURL: baseURL)
+
+        let deviceID = try #require(try await store.value(for: .jellyfinDeviceID))
+        let authorizations = await transport.authorizations
+        #expect(authorizations.count == 2)
+        for authorization in authorizations {
+            #expect(authorization.contains("DeviceId=\"\(deviceID)\""))
+        }
+    }
+
     @Test("Removing all credentials empties every key")
     func removeAll() async throws {
         let store = KeychainCredentialStore(vault: InMemorySecretVault())
@@ -131,6 +165,18 @@ private actor InMemorySecretVault: SecretVault {
 
     func delete(account: String) {
         values[account] = nil
+    }
+}
+
+private actor JellyfinRecordingTransport: HTTPTransport {
+    private(set) var authorizations: [String] = []
+
+    func data(for request: HTTPRequest) async throws -> Data {
+        authorizations.append(request.headers["Authorization"] ?? "")
+        if request.url.path.hasSuffix("/AuthenticateByName") {
+            return Data(#"{"AccessToken":"fixture-token","User":{"Id":"user-1","Name":"Watcher"}}"#.utf8)
+        }
+        return Data("[]".utf8)
     }
 }
 

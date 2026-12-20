@@ -3,4 +3,5 @@ public enum CredentialKey: String, CaseIterable, Sendable {
     case radarrAPIKey
     case jellyfinAccessToken
     case jellyfinUsername
+    case jellyfinDeviceID
 }

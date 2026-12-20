@@ -40,7 +40,7 @@ public actor WatchNextConnectionService {
         username: String,
         password: String
     ) async throws -> JellyfinAuthentication {
-        let client = JellyfinClient(baseURL: baseURL, accessToken: "", transport: transport)
+        let client = try await jellyfinClient(baseURL: baseURL, accessToken: "")
         let authentication = try await client.authenticate(username: username, password: password)
         try await credentialStore.set(authentication.accessToken, for: .jellyfinAccessToken)
         try await credentialStore.set(username, for: .jellyfinUsername)
@@ -56,11 +56,8 @@ public actor WatchNextConnectionService {
         if let token, token.isEmpty == false {
             try await credentialStore.set(token, for: .jellyfinAccessToken)
         }
-        return try await JellyfinClient(
-            baseURL: baseURL,
-            accessToken: resolvedToken,
-            transport: transport
-        ).testConnection()
+        let client = try await jellyfinClient(baseURL: baseURL, accessToken: resolvedToken)
+        return try await client.testConnection()
     }
 
     public func fetchJellyfinUsers(baseURL: URL, token: String? = nil) async throws -> [JellyfinUser] {
@@ -69,11 +66,18 @@ public actor WatchNextConnectionService {
             key: .jellyfinAccessToken,
             label: String(localized: "settings.missing.jellyfinToken.label", defaultValue: "the Jellyfin token", bundle: .module)
         )
-        return try await JellyfinClient(
+        let client = try await jellyfinClient(baseURL: baseURL, accessToken: resolvedToken)
+        return try await client.fetchUsers()
+    }
+
+    private func jellyfinClient(baseURL: URL, accessToken: String) async throws -> JellyfinClient {
+        let deviceID = try await credentialStore.jellyfinDeviceID()
+        return JellyfinClient(
             baseURL: baseURL,
-            accessToken: resolvedToken,
+            accessToken: accessToken,
+            deviceID: deviceID,
             transport: transport
-        ).fetchUsers()
+        )
     }
 
     private func resolved(

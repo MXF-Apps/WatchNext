@@ -36,6 +36,7 @@ public struct LiveSourceLoader: SourceLoading {
         guard let jellyfinToken = secrets[.jellyfinAccessToken], jellyfinToken.isEmpty == false else {
             throw ServiceFailure(service: .jellyfin, underlying: NetworkError.missingConfiguration(String(localized: "settings.missing.jellyfinToken.label", defaultValue: "the Jellyfin token", bundle: .module)))
         }
+        let jellyfinDeviceID = try await credentialStore.jellyfinDeviceID()
         logger.debug(
             "Resolved Sonarr, Radarr, and Jellyfin credentials without exposing their values.",
             category: "Refresh"
@@ -46,7 +47,12 @@ public struct LiveSourceLoader: SourceLoading {
         let futureThrough = configuration.futureEnd(now: now)
         let sonarr = SonarrClient(baseURL: sonarrURL, apiKey: sonarrKey, transport: transport)
         let radarr = RadarrClient(baseURL: radarrURL, apiKey: radarrKey, transport: transport)
-        let jellyfin = JellyfinClient(baseURL: jellyfinURL, accessToken: jellyfinToken, transport: transport)
+        let jellyfin = JellyfinClient(
+            baseURL: jellyfinURL,
+            accessToken: jellyfinToken,
+            deviceID: jellyfinDeviceID,
+            transport: transport
+        )
 
         // Attribute each failure to its server so the app can point at the
         // matching settings section.
