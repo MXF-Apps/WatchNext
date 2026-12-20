@@ -11,9 +11,17 @@ struct MediaFeedRow: View {
         HStack(alignment: .top) {
             CachedArtworkView(cacheKey: item.artworkCacheKey, refreshDate: model.feed.lastSuccessfulRefresh)
             VStack(alignment: .leading) {
-                Text(item.title)
-                    .font(.headline)
-                    .lineLimit(1)
+                HStack(spacing: 6) {
+                    Text(item.title)
+                        .font(.headline)
+                        .lineLimit(1)
+                    if model.isGroupedInWidget(item) {
+                        Image(systemName: "rectangle.compress.vertical")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .accessibilityLabel(String(localized: .feedRowGroupedInWidgetAccessibilityLabel))
+                    }
+                }
                 if let subtitle {
                     subtitle
                         .font(.subheadline)

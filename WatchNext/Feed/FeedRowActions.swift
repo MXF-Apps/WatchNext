@@ -22,6 +22,23 @@ struct HideActions: View {
     }
 }
 
+/// Swipe and context-menu action that gives a series a single row in the
+/// widget, or returns it to one row per season.
+struct WidgetGroupingAction: View {
+    @Environment(\.palette) private var palette
+    let isGrouped: Bool
+    let onToggle: () -> Void
+
+    var body: some View {
+        Button(
+            String(localized: isGrouped ? .feedActionsUngroupInWidgetButton : .feedActionsGroupInWidgetButton),
+            systemImage: isGrouped ? "rectangle.expand.vertical" : "rectangle.compress.vertical",
+            action: onToggle
+        )
+        .tint(palette.emphasis)
+    }
+}
+
 /// Swipe and context-menu action for a row in the Hidden section.
 struct UnhideAction: View {
     @Environment(\.palette) private var palette

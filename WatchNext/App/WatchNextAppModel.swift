@@ -19,6 +19,9 @@ final class WatchNextAppModel: ObservableObject {
     @Published var selectedTab: AppTab = .feed
     @Published var settingsPath: [SettingsRoute] = []
     @Published var hiddenItems: Set<HiddenItem> = []
+    /// Sonarr series whose seasons share one row in the widget. The app's own
+    /// list keeps one row per season.
+    @Published private(set) var widgetGroupedSeriesIDs: Set<Int> = []
     @Published var showsHiddenItems = false
     /// Multi-select mode in the feed: rows show selection circles and the
     /// hide/unhide actions apply to every selected row at once.
@@ -101,10 +104,12 @@ final class WatchNextAppModel: ObservableObject {
         // rows appear and then animate away.
         let cachedFeed = await dependencies.feedService.cachedFeed()
         let hidden = await dependencies.hiddenItemStore.hidden()
+        let groupedSeriesIDs = await dependencies.groupedSeriesStore.seriesIDs()
         var transaction = Transaction()
         transaction.disablesAnimations = true
         withTransaction(transaction) {
             hiddenItems = hidden
+            widgetGroupedSeriesIDs = groupedSeriesIDs
             feed = cachedFeed
             hasLoadedFeed = true
         }
@@ -377,6 +382,24 @@ final class WatchNextAppModel: ObservableObject {
         }
     }
 
+    func isGroupedInWidget(_ item: MediaFeedItem) -> Bool {
+        guard let seriesID = item.sourceIDs.sonarrSeriesID else { return false }
+        return widgetGroupedSeriesIDs.contains(seriesID)
+    }
+
+    /// Gives the item's series a single row per widget section, or returns it
+    /// to one row per season.
+    func toggleWidgetGrouping(for item: MediaFeedItem) async {
+        guard let seriesID = item.sourceIDs.sonarrSeriesID else { return }
+        if widgetGroupedSeriesIDs.contains(seriesID) {
+            await dependencies.groupedSeriesStore.ungroup(seriesID)
+        } else {
+            await dependencies.groupedSeriesStore.group(seriesID)
+        }
+        widgetGroupedSeriesIDs = await dependencies.groupedSeriesStore.seriesIDs()
+        WidgetCenter.shared.reloadTimelines(ofKind: WatchNextConstants.widgetKind)
+    }
+
     /// Removes everything WatchNext stored on this device (Keychain entries,
     /// caches, hidden items, settings and preferences) and returns the app to
     /// its first-run state. Servers are untouched.
@@ -417,6 +440,7 @@ final class WatchNextAppModel: ObservableObject {
         withTransaction(transaction) {
             feed = .empty
             hiddenItems = []
+            widgetGroupedSeriesIDs = []
             showsHiddenItems = false
             isSelectingItems = false
             refreshError = nil

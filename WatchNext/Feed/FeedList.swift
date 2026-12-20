@@ -65,9 +65,13 @@ struct FeedList: View {
             } else {
                 FeedSection(title: String(localized: .feedSectionReadyTitle), items: visible.ready, isExpanded: $readyExpanded, selection: selecting) { item in
                     HideActions(item: item) { scope in hide(item, scope: scope) }
+                } leadingActions: { item in
+                    widgetGroupingAction(for: item)
                 }
                 FeedSection(title: String(localized: .feedSectionUpcomingTitle), items: visible.comingSoon, isExpanded: $comingSoonExpanded, selection: selecting) { item in
                     HideActions(item: item) { scope in hide(item, scope: scope) }
+                } leadingActions: { item in
+                    widgetGroupingAction(for: item)
                 }
             }
             if model.showsHiddenItems || model.isSelectingItems {
@@ -128,6 +132,15 @@ struct FeedList: View {
             parts.append(String(localized: .feedEmptyHiddenMessage(count: hiddenCount)))
         }
         return parts.joined(separator: " ")
+    }
+
+    @ViewBuilder
+    private func widgetGroupingAction(for item: MediaFeedItem) -> some View {
+        if item.sourceIDs.sonarrSeriesID != nil {
+            WidgetGroupingAction(isGrouped: model.isGroupedInWidget(item)) {
+                Task { await model.toggleWidgetGrouping(for: item) }
+            }
+        }
     }
 
     private func hide(_ item: MediaFeedItem, scope: HideScope) {

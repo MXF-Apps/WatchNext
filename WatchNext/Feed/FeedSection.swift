@@ -2,7 +2,7 @@ import SwiftUI
 import WatchNextAppearance
 import WatchNextCore
 
-struct FeedSection<Actions: View>: View {
+struct FeedSection<Actions: View, LeadingActions: View>: View {
     let title: String
     let items: [MediaFeedItem]
     var dimmed = false
@@ -15,6 +15,8 @@ struct FeedSection<Actions: View>: View {
     /// mode's swipe-to-select gesture swallowed vertical drags on the cells.
     var selection: Binding<Set<String>>? = nil
     @ViewBuilder let actions: (MediaFeedItem) -> Actions
+    /// Offered on the leading swipe edge and after `actions` in the context menu.
+    @ViewBuilder let leadingActions: (MediaFeedItem) -> LeadingActions
 
     var body: some View {
         if let isExpanded {
@@ -54,12 +56,37 @@ struct FeedSection<Actions: View>: View {
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                             actions(item)
                         }
+                        .swipeActions(edge: .leading, allowsFullSwipe: false) {
+                            leadingActions(item)
+                        }
                         .contextMenu {
                             actions(item)
+                            leadingActions(item)
                         }
                 }
             }
         }
+    }
+}
+
+extension FeedSection where LeadingActions == EmptyView {
+    init(
+        title: String,
+        items: [MediaFeedItem],
+        dimmed: Bool = false,
+        isExpanded: Binding<Bool>? = nil,
+        selection: Binding<Set<String>>? = nil,
+        @ViewBuilder actions: @escaping (MediaFeedItem) -> Actions
+    ) {
+        self.init(
+            title: title,
+            items: items,
+            dimmed: dimmed,
+            isExpanded: isExpanded,
+            selection: selection,
+            actions: actions,
+            leadingActions: { _ in EmptyView() }
+        )
     }
 }
 
