@@ -41,6 +41,33 @@ struct CredentialPersistenceTests {
         #expect(token == "fixture-token")
     }
 
+    @Test("A value is stored only when its key is empty")
+    func storesOnlyWhenAbsent() async throws {
+        let store = KeychainCredentialStore(vault: InMemorySecretVault())
+
+        let first = try await store.value(for: .jellyfinUsername, orStoring: "first")
+        let second = try await store.value(for: .jellyfinUsername, orStoring: "second")
+
+        #expect(first == "first")
+        #expect(second == "first")
+    }
+
+    @Test("Concurrent callers agree on the stored value")
+    func concurrentCallersAgree() async throws {
+        let store = KeychainCredentialStore(vault: InMemorySecretVault())
+
+        let values = try await withThrowingTaskGroup(of: String.self) { group in
+            for index in 0..<20 {
+                group.addTask {
+                    try await store.value(for: .jellyfinUsername, orStoring: "candidate-\(index)")
+                }
+            }
+            return try await group.reduce(into: Set<String>()) { $0.insert($1) }
+        }
+
+        #expect(values.count == 1)
+    }
+
     @Test("Removing all credentials empties every key")
     func removeAll() async throws {
         let store = KeychainCredentialStore(vault: InMemorySecretVault())

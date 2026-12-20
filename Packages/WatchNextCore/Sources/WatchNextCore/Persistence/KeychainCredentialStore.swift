@@ -9,6 +9,21 @@ public actor KeychainCredentialStore: CredentialStoring {
         try await vault.read(account: key.rawValue)
     }
 
+    public func value(for key: CredentialKey, orStoring candidate: String) async throws -> String {
+        if let stored = try await vault.read(account: key.rawValue) {
+            return stored
+        }
+        do {
+            try await vault.create(candidate, for: key.rawValue)
+            return candidate
+        } catch {
+            guard let stored = try await vault.read(account: key.rawValue) else {
+                throw error
+            }
+            return stored
+        }
+    }
+
     /// Deletes every credential the app can store.
     public func removeAll() async throws {
         for key in CredentialKey.allCases {
