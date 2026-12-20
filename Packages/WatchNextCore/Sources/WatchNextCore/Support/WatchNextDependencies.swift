@@ -5,6 +5,7 @@ public struct WatchNextDependencies: Sendable {
     public let feedService: WatchNextFeedService
     public let connectionService: WatchNextConnectionService
     public let hiddenItemStore: HiddenItemStore
+    public let groupedSeriesStore: GroupedSeriesStore
 
     public init() {
         let configurationStore = AppGroupConfigurationStore()
@@ -15,6 +16,7 @@ public struct WatchNextDependencies: Sendable {
         self.credentialStore = credentialStore
         self.cache = cache
         self.hiddenItemStore = hiddenItemStore
+        self.groupedSeriesStore = GroupedSeriesStore()
         self.feedService = WatchNextFeedService(
             configurationStore: configurationStore,
             sourceLoader: ModeSwitchingSourceLoader(live: LiveSourceLoader(credentialStore: credentialStore)),
@@ -28,7 +30,7 @@ public struct WatchNextDependencies: Sendable {
 
     /// Removes everything WatchNext stored on this device: credentials in the
     /// Keychain, the feed cache and posters in the App Group container, the
-    /// hidden list and the service configuration. Every store is attempted
+    /// hidden list, the grouped series and the service configuration. Every store is attempted
     /// even if an earlier one fails; the first failure is rethrown at the end.
     /// Servers are never touched.
     public func eraseAllData() async throws {
@@ -44,6 +46,7 @@ public struct WatchNextDependencies: Sendable {
         await attempt { try await cache.remove() }
         await attempt { try ArtworkLocation.removeAll() }
         await attempt { await hiddenItemStore.removeAll() }
+        await attempt { await groupedSeriesStore.removeAll() }
         await attempt { await configurationStore.removeAll() }
         if let firstError {
             logger.error("Erasing local data did not complete.", error: firstError, category: "Erase")

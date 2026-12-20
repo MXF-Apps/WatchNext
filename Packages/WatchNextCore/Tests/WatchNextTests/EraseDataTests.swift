@@ -32,6 +32,24 @@ struct EraseDataTests {
         #expect(await store.hidden().isEmpty)
     }
 
+    @Test("Grouped series round-trip and are forgotten")
+    func groupedSeriesRemoveAll() async {
+        let suite = "WatchNextTests.\(UUID().uuidString)"
+        defer { UserDefaults(suiteName: suite)?.removePersistentDomain(forName: suite) }
+        let store = GroupedSeriesStore(appGroupIdentifier: suite)
+        await store.group(10)
+        await store.group(20)
+        await store.group(10)
+        #expect(await store.seriesIDs() == [10, 20])
+        #expect(await GroupedSeriesStore(appGroupIdentifier: suite).seriesIDs() == [10, 20])
+
+        await store.ungroup(10)
+        #expect(await store.seriesIDs() == [20])
+
+        await store.removeAll()
+        #expect(await store.seriesIDs().isEmpty)
+    }
+
     @Test("The feed cache file is deleted, and deleting twice is fine")
     func cacheRemove() async throws {
         let fileURL = URL.temporaryDirectory.appending(path: "watchnext-\(UUID().uuidString).json")
