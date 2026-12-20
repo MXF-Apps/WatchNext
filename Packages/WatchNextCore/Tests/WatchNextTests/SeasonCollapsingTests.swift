@@ -141,4 +141,74 @@ struct SeasonCollapsingTests {
         #expect(visible.comingSoon.map(\.id) == ["episode:2"])
         #expect(visible.comingSoon[0].collapsedEpisodeCount == nil)
     }
+
+    @Test("A grouped series takes one row per section and counts its other seasons")
+    func groupsSeries() {
+        let feed = WatchNextFeed(
+            ready: [
+                episode(21, series: 10, season: 2, number: 1, imported: 600),
+                episode(13, series: 10, season: 1, number: 3, imported: 500),
+                movie,
+                episode(12, series: 10, season: 1, number: 2, imported: 400),
+                episode(31, series: 10, season: 3, number: 1, imported: 300),
+                episode(91, series: 20, season: 1, number: 1, imported: 200),
+                episode(92, series: 20, season: 2, number: 1, imported: 100)
+            ],
+            comingSoon: [
+                episode(41, series: 10, season: 4, number: 1, imported: 0, availability: .awaitingDownload, released: -100),
+                episode(42, series: 10, season: 4, number: 2, imported: 0, availability: .comingSoon, released: 100),
+                episode(51, series: 10, season: 5, number: 1, imported: 0, availability: .comingSoon, released: 200),
+                episode(93, series: 20, season: 3, number: 1, imported: 0, availability: .comingSoon, released: 300),
+                episode(94, series: 20, season: 3, number: 2, imported: 0, availability: .comingSoon, released: 400)
+            ]
+        )
+
+        let grouped = feed.collapsingSeasons(groupingSeries: [10])
+
+        #expect(grouped.ready.map(\.id) == ["episode:12", "movie:1", "episode:91", "episode:92"])
+        #expect(grouped.ready[0].collapsedEpisodeCount == 1, "only the later episodes of the surfaced season")
+        #expect(grouped.ready[0].collapsedSeasonCount == 2)
+        #expect(grouped.ready[0].collapsedBadge == "×2 +2S")
+        #expect(grouped.ready[0].collapsedDescription == "and 1 more, +2 seasons")
+        #expect(grouped.ready[2].collapsedSeasonCount == nil, "other series keep one row per season")
+
+        #expect(grouped.comingSoon.map(\.id) == ["episode:41", "episode:93", "episode:94"])
+        #expect(grouped.comingSoon[0].collapsedEpisodeCount == 1, "unaired episodes of a grouped series fold too")
+        #expect(grouped.comingSoon[0].collapsedSeasonCount == 1)
+        #expect(grouped.comingSoon[0].isAwaitingDownload)
+
+        let ungrouped = feed.collapsingSeasons()
+        #expect(ungrouped.ready.map(\.id) == ["episode:21", "episode:12", "movie:1", "episode:31", "episode:91", "episode:92"])
+        #expect(ungrouped.ready.allSatisfy { $0.collapsedSeasonCount == nil })
+    }
+
+    @Test("A grouped series with one episode per season shows only the season count")
+    func groupsSingleEpisodeSeasons() {
+        let ready = [
+            episode(21, series: 10, season: 2, number: 1, imported: 200),
+            episode(11, series: 10, season: 1, number: 1, imported: 100)
+        ]
+
+        let grouped = MediaFeedItem.collapsingSeasons(ready, groupingSeries: [10])
+
+        #expect(grouped.map(\.id) == ["episode:11"])
+        #expect(grouped[0].collapsedEpisodeCount == nil)
+        #expect(grouped[0].collapsedBadge == "+1S")
+        #expect(grouped[0].collapsedDescription == "+1 season")
+    }
+
+    @Test("Specials never lead a grouped series")
+    func groupedSeriesSkipsSpecials() {
+        let ready = [
+            episode(1, series: 10, season: 0, number: 1, imported: 300),
+            episode(21, series: 10, season: 2, number: 4, imported: 200),
+            episode(2, series: 10, season: 0, number: 2, imported: 100)
+        ]
+
+        let grouped = MediaFeedItem.collapsingSeasons(ready, groupingSeries: [10])
+
+        #expect(grouped.map(\.id) == ["episode:21"])
+        #expect(grouped[0].collapsedEpisodeCount == nil)
+        #expect(grouped[0].collapsedSeasonCount == 1)
+    }
 }

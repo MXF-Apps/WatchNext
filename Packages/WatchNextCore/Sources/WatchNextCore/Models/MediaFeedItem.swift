@@ -19,6 +19,10 @@ public struct MediaFeedItem: Codable, Hashable, Identifiable, Sendable {
     /// Set by `WatchNextFeed.collapsingSeasons()`: how many later episodes of
     /// the same season this row stands in for. Never stored in the cache.
     public var collapsedEpisodeCount: Int?
+    /// Set by `WatchNextFeed.collapsingSeasons(groupingSeries:)` for a grouped
+    /// series: how many other seasons this row stands in for. Never stored in
+    /// the cache.
+    public var collapsedSeasonCount: Int?
 
     public init(
         id: String,
@@ -36,7 +40,8 @@ public struct MediaFeedItem: Codable, Hashable, Identifiable, Sendable {
         sourceIDs: SourceIdentifiers = .init(),
         seasonNumber: Int? = nil,
         episodeNumber: Int? = nil,
-        collapsedEpisodeCount: Int? = nil
+        collapsedEpisodeCount: Int? = nil,
+        collapsedSeasonCount: Int? = nil
     ) {
         self.id = id
         self.kind = kind
@@ -54,5 +59,6 @@ public struct MediaFeedItem: Codable, Hashable, Identifiable, Sendable {
         self.seasonNumber = seasonNumber
         self.episodeNumber = episodeNumber
         self.collapsedEpisodeCount = collapsedEpisodeCount
+        self.collapsedSeasonCount = collapsedSeasonCount
     }
 }
