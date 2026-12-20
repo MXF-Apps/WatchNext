@@ -169,6 +169,8 @@ Coming Soon lists monitored releases with a date ahead. Once the date passes and
 
 API keys, usernames, and Jellyfin tokens are stored only in Keychain. Passwords exist only in the in-memory sign-in form and are cleared after a successful sign-in.
 
+Several iPhones can sign in with the same Jellyfin account: each installation presents its own random device identifier, kept in Keychain, so signing in on one does not sign another out.
+
 ## Add the widget
 
 After installing and opening WatchNext once:
