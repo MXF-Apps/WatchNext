@@ -38,13 +38,22 @@ struct WidgetItemStatus: View {
     }
 
     /// Appends a bold, tinted "and N more" when the row stands in for a whole
-    /// season, with "+N seasons" when it stands in for a grouped series. Nil
-    /// when there is neither text nor count.
+    /// season, or the count of a grouped series. Nil when there is neither
+    /// text nor count.
     private func joined(_ text: String?) -> Text? {
-        let more = item.collapsedDescription.map { Text($0).bold().foregroundStyle(palette.emphasis) }
+        let more = collapsedSummary.map { Text($0).bold().foregroundStyle(palette.emphasis) }
         guard let text else { return more }
         guard let more else { return Text(text) }
         return Text(text) + Text(verbatim: " · ") + more
+    }
+
+    /// "and 8 more, +3 seasons" spelled out in the large widget only; small
+    /// and medium keep the "+8 +3S" badge of their dense rows.
+    private var collapsedSummary: String? {
+        if hintFormat == .short, item.collapsedSeasonCount != nil {
+            return item.collapsedBadge
+        }
+        return item.collapsedDescription
     }
 }
 
