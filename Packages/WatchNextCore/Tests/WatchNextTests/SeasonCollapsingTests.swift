@@ -47,7 +47,7 @@ struct SeasonCollapsingTests {
         #expect(collapsed.map(\.id) == ["episode:3", "movie:1", "episode:9"])
         #expect(collapsed[0].collapsedEpisodeCount == 2)
         #expect(collapsed[0].collapsedEpisodesDescription == "and 2 more")
-        #expect(collapsed[0].collapsedEpisodesBadge == "+2E")
+        #expect(collapsed[0].collapsedEpisodesBadge == "+2")
         #expect(collapsed[0].playbackProgress == 0.4, "the surfaced episode keeps its own state")
         #expect(collapsed[1].collapsedEpisodeCount == nil)
         #expect(collapsed[2].collapsedEpisodeCount == nil, "a lone episode is not annotated")
@@ -125,7 +125,7 @@ struct SeasonCollapsingTests {
 
         #expect(feed.comingSoon.map(\.id) == ["episode:1", "episode:9", "episode:4", "episode:5"])
         #expect(feed.comingSoon[0].collapsedEpisodeCount == 2)
-        #expect(feed.comingSoon[0].collapsedEpisodesBadge == "+2E")
+        #expect(feed.comingSoon[0].collapsedEpisodesBadge == "+2")
         #expect(feed.comingSoon[0].isAwaitingDownload, "the surfaced row keeps the magnifier and its own air date")
         #expect(feed.comingSoon[1].collapsedEpisodeCount == nil, "a lone aired episode is not annotated")
         #expect(feed.comingSoon.dropFirst(2).allSatisfy { $0.collapsedEpisodeCount == nil })
@@ -168,7 +168,7 @@ struct SeasonCollapsingTests {
         #expect(grouped.ready.map(\.id) == ["episode:12", "movie:1", "episode:91", "episode:92"])
         #expect(grouped.ready[0].collapsedEpisodeCount == 1, "only the later episodes of the surfaced season")
         #expect(grouped.ready[0].collapsedSeasonCount == 2)
-        #expect(grouped.ready[0].collapsedBadge == "+1E +2S")
+        #expect(grouped.ready[0].collapsedBadge == "+1 +2S")
         #expect(grouped.ready[0].collapsedDescription == "and 1 more, +2 seasons")
         #expect(grouped.ready[2].collapsedSeasonCount == nil, "other series keep one row per season")
 

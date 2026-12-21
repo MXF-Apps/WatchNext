@@ -139,8 +139,8 @@ struct WidgetItemRow: View {
         secondary(text, badge: nil, color: color, leadingSymbol: leadingSymbol)
     }
 
-    /// Secondary text with an optional bold, tinted folded badge ("+5E", or
-    /// "+5E +2S" for a grouped series) so the count stands apart from the
+    /// Secondary text with an optional bold, tinted folded badge ("+5", or
+    /// "+5 +2S" for a grouped series) so the count stands apart from the
     /// episode details around it.
     private func secondary(_ text: String?, badge: String?, color: Color = .secondary, leadingSymbol: String? = nil) -> some View {
         HStack(spacing: 3) {
