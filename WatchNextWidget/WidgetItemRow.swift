@@ -87,29 +87,34 @@ struct WidgetItemRow: View {
     // MARK: Dense
 
     /// Tries, in order: the full title with the full hint, the full title with
-    /// only the essential hint, then a truncated title with the essential hint.
-    /// Long titles give up the episode code before they give up characters;
-    /// the folded-season count and an upcoming row's time are never dropped.
+    /// only the essential hint, the full title without the magnifier, then a
+    /// truncated title without the magnifier. Long titles give up the episode
+    /// code, then the magnifier, before they give up characters; the folded
+    /// count and an upcoming row's time are never dropped. Without its
+    /// magnifier an aired row still reads apart by its tint and weight.
     @ViewBuilder
     private var denseBody: some View {
         let badge = item.collapsedBadge
         let fullDetail = denseDetail
         let essentialDetail = isUpcoming ? denseDetail : nil
         ViewThatFits(in: .horizontal) {
-            denseRow(detail: fullDetail, badge: badge, fixedTitle: true)
+            denseRow(detail: fullDetail, badge: badge, symbol: awaitingSymbol, fixedTitle: true)
             if essentialDetail != fullDetail {
-                denseRow(detail: essentialDetail, badge: badge, fixedTitle: true)
+                denseRow(detail: essentialDetail, badge: badge, symbol: awaitingSymbol, fixedTitle: true)
             }
-            denseRow(detail: essentialDetail, badge: badge, fixedTitle: false)
+            if awaitingSymbol != nil {
+                denseRow(detail: essentialDetail, badge: badge, symbol: nil, fixedTitle: true)
+            }
+            denseRow(detail: essentialDetail, badge: badge, symbol: nil, fixedTitle: false)
         }
     }
 
-    private func denseRow(detail: String?, badge: String?, fixedTitle: Bool) -> some View {
+    private func denseRow(detail: String?, badge: String?, symbol: String?, fixedTitle: Bool) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
             title(fixed: fixedTitle)
             Spacer(minLength: 4)
             if detail != nil || badge != nil {
-                secondary(detail, badge: badge, color: hintColor, leadingSymbol: awaitingSymbol)
+                secondary(detail, badge: badge, color: hintColor, leadingSymbol: symbol)
                     .fixedSize(horizontal: true, vertical: false)
             }
         }
