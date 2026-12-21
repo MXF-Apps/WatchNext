@@ -44,9 +44,14 @@ struct WatchNextWidgetView: View {
         AppearanceSettings.load(from: UserDefaults(suiteName: WatchNextConstants.appGroupIdentifier) ?? .standard)
     }
 
-    /// The HIG's tighter 11 pt margin where width is scarce; the system's otherwise.
+    /// The HIG's tighter 11 pt margin above and below where space is scarce,
+    /// the system's in large; narrower sides everywhere, since titles need
+    /// the width more than the edges do.
     private var margins: EdgeInsets {
-        family == .systemLarge ? systemMargins : EdgeInsets(top: 11, leading: 11, bottom: 11, trailing: 11)
+        if family == .systemLarge {
+            return EdgeInsets(top: systemMargins.top, leading: 11, bottom: systemMargins.bottom, trailing: 11)
+        }
+        return EdgeInsets(top: 11, leading: 8, bottom: 11, trailing: 8)
     }
 
     private var emptyMessage: String {

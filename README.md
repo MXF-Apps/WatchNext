@@ -187,7 +187,7 @@ Long-press a placed widget and choose **Edit Widget** to configure it:
 - **Show Artwork**: posters in the large widget's comfortable layout. Small and medium widgets never show artwork; they spend the space on more rows.
 - **Section Titles** (small and large): off replaces the section titles with a divider that carries both overflow counts ("↑ +N more" in green for ready, "+N more ↓" in orange for upcoming), fitting more items. The refresh button sits in the middle of that divider.
 
-Small and medium rows use short hints: episode codes without the season ("E20"), compact times ("1h", "6d"), and margins of 11 points. A dense row keeps its full title when it fits, otherwise it drops the episode code, then the magnifier of an aired episode, before truncating; the folded-season count and an upcoming row's time always stay. A folded season shows how many more episodes follow ("E01 · +5", five more), next to the "+N more" overflow counts of the section titles. Upcoming times are tinted orange.
+Small and medium rows use short hints: episode codes without the season ("E20"), compact times ("1h", "6d"), and side margins of 8 points (11 in the large widget), so titles get the width. A dense row keeps its full title when it fits, otherwise it drops the episode code, then the magnifier of an aired episode, before truncating; the folded-season count and an upcoming row's time always stay. A folded season shows how many more episodes follow ("E01 · +5", five more), next to the "+N more" overflow counts of the section titles. Upcoming times are tinted orange.
 
 Upcoming items show a relative time ("in 2 days", "in 5 hours" in large; "2d", "5h" in small and medium). The refresh button sits on the first section's title line.
 
