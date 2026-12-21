@@ -52,11 +52,11 @@ public extension MediaFeedItem {
         return String(localized: "media.season.additionalEpisodesAndSeasons", defaultValue: "\(episodes), \(seasons)", bundle: .module)
     }
 
-    /// "×5" when this row stands in for later episodes: the total number of
-    /// episodes folded into it, so it reads as a multiplier and cannot be
-    /// confused with a "+N more" overflow count. Nil when nothing is folded.
+    /// "+4E" when this row stands in for later episodes: how many more
+    /// episodes of its season follow, written like the episode letter of an
+    /// episode code. Nil when nothing is folded.
     var collapsedEpisodesBadge: String? {
-        collapsedEpisodeCount.map { "×\($0 + 1)" }
+        collapsedEpisodeCount.map { "+\($0)E" }
     }
 
     /// "+2S" when this row stands in for other seasons of its series, written
@@ -65,7 +65,7 @@ public extension MediaFeedItem {
         collapsedSeasonCount.map { "+\($0)S" }
     }
 
-    /// "×5", "+2S" or "×5 +2S". Nil when nothing is folded.
+    /// "+4E", "+2S" or "+4E +2S". Nil when nothing is folded.
     var collapsedBadge: String? {
         let badges = [collapsedEpisodesBadge, collapsedSeasonsBadge].compactMap(\.self)
         if badges.isEmpty { return nil }
