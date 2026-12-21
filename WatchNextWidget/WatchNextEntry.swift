@@ -1,4 +1,5 @@
 import WidgetKit
+import WatchNextAppearance
 import WatchNextCore
 
 struct WatchNextEntry: TimelineEntry {
@@ -10,5 +11,6 @@ struct WatchNextEntry: TimelineEntry {
     var kindFilter: FeedKindFilter = .all
     var showsArtwork = true
     var showsSectionTitles = true
-    var titleScaleLimit: TitleScaleLimit = .full
+    /// Nil follows the size chosen in the app's settings.
+    var titleScaleLimit: TitleScaleLimit?
 }

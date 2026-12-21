@@ -15529,6 +15529,294 @@
         }
       }
     },
+    "settings.widgets.footer" : {
+      "comment" : "Footer of the Widgets section in Settings. Edit Widget is the system menu item of a placed widget.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A title too long for its widget row shrinks down to this percentage of its size before it is cut. Edit Widget can set another size for one widget."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un titre trop long pour sa ligne de widget rétrécit jusqu’à ce pourcentage de sa taille avant d’être coupé. « Modifier le widget » permet de choisir une autre taille pour un widget."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "标题在小组件行中放不下时，会先缩小到其字号的这一百分比，然后才被截断。可在“编辑小组件”中为单个小组件选择其他大小。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウィジェットの行に収まらないタイトルは、省略される前に、この割合まで縮小されます。「ウィジェットを編集」で、ウィジェットごとに別のサイズを選べます。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العنوان الأطول من سطره في الأداة يتقلّص حتى هذه النسبة من حجمه قبل أن يُقتطع. يمكن اختيار حجم آخر لأداة واحدة من «تعديل الأداة»."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заголовок, который не помещается в строку виджета, уменьшается до этого процента своего размера, прежде чем будет обрезан. В меню «Изменить виджет» можно выбрать другой размер для отдельного виджета."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Titel, der nicht in seine Widget-Zeile passt, schrumpft bis auf diesen Prozentsatz seiner Größe, bevor er abgeschnitten wird. Über „Widget bearbeiten“ lässt sich für ein einzelnes Widget eine andere Größe wählen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un título demasiado largo para su fila del widget se reduce hasta este porcentaje de su tamaño antes de cortarse. Con «Editar widget» puedes elegir otro tamaño para un widget."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um título longo demais para a linha do widget diminui até esta porcentagem do tamanho antes de ser cortado. Em “Editar Widget” você pode escolher outro tamanho para um widget."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un titolo troppo lungo per la riga del widget si riduce fino a questa percentuale della sua dimensione prima di essere troncato. Con “Modifica widget” puoi scegliere un’altra dimensione per un singolo widget."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een titel die niet op zijn widgetregel past, krimpt tot dit percentage van zijn grootte voordat hij wordt afgekapt. Met ‘Wijzig widget’ kies je een andere grootte voor één widget."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위젯 행에 맞지 않는 제목은 잘리기 전에 크기의 이 비율까지 줄어듭니다. ‘위젯 편집’에서 위젯별로 다른 크기를 선택할 수 있습니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標題在小工具列中放不下時，會先縮小到其字級的這個百分比，然後才被截斷。可在「編輯小工具」中為單一小工具選擇其他大小。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tytuł zbyt długi dla wiersza widżetu zmniejsza się do tego procentu swojego rozmiaru, zanim zostanie obcięty. W „Edytuj widżet” można wybrać inny rozmiar dla jednego widżetu."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget satırına sığmayan bir başlık, kesilmeden önce boyutunun bu yüzdesine kadar küçülür. “Widget’ı Düzenle” ile tek bir widget için başka bir boyut seçebilirsiniz."
+          }
+        }
+      }
+    },
+    "settings.widgets.title" : {
+      "comment" : "Settings section header for options that apply to every widget.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widgets"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widgets"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小组件"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウィジェット"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الأدوات"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виджеты"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widgets"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widgets"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widgets"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widgets"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위젯"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小工具"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widżety"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget’lar"
+          }
+        }
+      }
+    },
+    "settings.widgets.titleSize.label" : {
+      "comment" : "Picker label in Settings: how small a widget row title may get before it is truncated. Its choices are percentages.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smallest Title Size"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taille minimale des titres"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "标题最小字号"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タイトルの最小サイズ"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أصغر حجم للعناوين"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Минимальный размер заголовков"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kleinste Titelgröße"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamaño mínimo de los títulos"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamanho mínimo dos títulos"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimensione minima dei titoli"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kleinste titelgrootte"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "제목 최소 크기"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標題最小字級"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najmniejszy rozmiar tytułów"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En küçük başlık boyutu"
+          }
+        }
+      }
+    },
     "settings.windows.footer" : {
       "comment" : "Instructions for the day steppers.",
       "extractionState" : "manual",

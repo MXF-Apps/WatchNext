@@ -1,4 +1,5 @@
 import AppIntents
+import WatchNextAppearance
 import WatchNextCore
 
 struct WatchNextConfigurationIntent: WidgetConfigurationIntent {
@@ -30,7 +31,7 @@ struct WatchNextConfigurationIntent: WidgetConfigurationIntent {
     )
     var showsSectionTitles: Bool
 
-    /// The `TitleScaleLimit` percentage, a String for the same reason as `density`.
+    /// "Auto" or a `TitleScaleLimit` percentage, a String for the same reason as `density`.
     @Parameter(
         title: LocalizedStringResource("widget.configuration.titleSize.title", defaultValue: "Smallest Title Size"),
         description: LocalizedStringResource("widget.configuration.titleSize.description", defaultValue: "A title too long for its row shrinks down to this percentage of its size before it is cut."),
@@ -46,8 +47,9 @@ struct WatchNextConfigurationIntent: WidgetConfigurationIntent {
         FeedKindFilter(storedValue: kind) ?? .all
     }
 
-    var titleScaleLimit: TitleScaleLimit {
-        TitleScaleLimit(storedValue: titleSize) ?? .full
+    /// Nil when the widget follows the size chosen in the app's settings.
+    var titleScaleLimit: TitleScaleLimit? {
+        TitleScaleLimit(storedValue: titleSize)
     }
 }
 
@@ -66,18 +68,24 @@ struct RowDensityOptionsProvider: DynamicOptionsProvider {
     }
 }
 
-/// Static choices for the Smallest Title Size parameter: 100% down to 60%.
+/// Static choices for the Smallest Title Size parameter: the app's setting, or 100% down to 60%.
 struct TitleScaleLimitOptionsProvider: DynamicOptionsProvider {
     func results() async throws -> IntentItemCollection<String> {
-        IntentItemCollection(sections: [
-            IntentItemSection(items: TitleScaleLimit.allCases.map { limit in
-                IntentItem(limit.storedValue, title: limit.title)
-            })
+        let automatic = IntentItem(
+            TitleScaleLimit.automaticStoredValue,
+            title: .widgetTitleSizeAutomaticTitle,
+            subtitle: .widgetTitleSizeAutomaticDescription
+        )
+        let sizes = TitleScaleLimit.allCases.map { limit in
+            IntentItem(limit.storedValue, title: limit.title)
+        }
+        return IntentItemCollection(sections: [
+            IntentItemSection(items: [automatic] + sizes)
         ])
     }
 
     func defaultResult() async -> String? {
-        TitleScaleLimit.full.storedValue
+        TitleScaleLimit.automaticStoredValue
     }
 }
 

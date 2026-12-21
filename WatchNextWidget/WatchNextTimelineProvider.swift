@@ -38,7 +38,7 @@ struct WatchNextTimelineProvider: AppIntentTimelineProvider {
         context: String
     ) async -> WatchNextEntry {
         logger.debug(
-            "Building entry for \(context): density \(configuration.rowDensity.rawValue) (raw \"\(configuration.density ?? "nil")\"), kind \(configuration.kindFilter.rawValue) (raw \"\(configuration.kind ?? "nil")\"), artwork \(configuration.showsArtwork), titles \(configuration.showsSectionTitles), title size \(configuration.titleScaleLimit.rawValue) (raw \"\(configuration.titleSize ?? "nil")\").",
+            "Building entry for \(context): density \(configuration.rowDensity.rawValue) (raw \"\(configuration.density ?? "nil")\"), kind \(configuration.kindFilter.rawValue) (raw \"\(configuration.kind ?? "nil")\"), artwork \(configuration.showsArtwork), titles \(configuration.showsSectionTitles), title size \(configuration.titleScaleLimit.map { String($0.rawValue) } ?? "app setting") (raw \"\(configuration.titleSize ?? "nil")\").",
             category: "Widget"
         )
         // Hidden entries and grouped series live in the App Group, so the widget honors what the app saved.

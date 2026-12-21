@@ -37,12 +37,17 @@ struct WatchNextWidgetView: View {
             WidgetBackground(settings: appearance)
         }
         .environment(\.appearance, appearance)
-        .environment(\.titleScaleLimit, entry.titleScaleLimit)
+        .environment(\.titleScaleLimit, entry.titleScaleLimit ?? appTitleScaleLimit)
     }
 
     /// Read once per render from the App Group, where Settings stores it.
     private var appearance: AppearanceSettings {
         AppearanceSettings.load(from: UserDefaults(suiteName: WatchNextConstants.appGroupIdentifier) ?? .standard)
+    }
+
+    /// The size Settings chose for every widget that does not set its own.
+    private var appTitleScaleLimit: TitleScaleLimit {
+        TitleScaleLimit.load(from: UserDefaults(suiteName: WatchNextConstants.appGroupIdentifier) ?? .standard)
     }
 
     /// The HIG's tighter 11 pt margin above and below where space is scarce,

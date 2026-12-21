@@ -421,6 +421,7 @@ final class WatchNextAppModel: ObservableObject {
         }
         UserDefaults.appGroup.removeObject(forKey: AppearanceSettings.textureKey)
         UserDefaults.appGroup.removeObject(forKey: AppearanceSettings.tintKey)
+        UserDefaults.appGroup.removeObject(forKey: TitleScaleLimit.storageKey)
         await logger.clear()
         WidgetCenter.shared.reloadTimelines(ofKind: WatchNextConstants.widgetKind)
         if let failure {

@@ -9,6 +9,7 @@ struct SettingsScreen: View {
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage(AppearanceSettings.textureKey, store: .appGroup) private var backgroundTexture = AppearanceSettings.default.texture.rawValue
     @AppStorage(AppearanceSettings.tintKey, store: .appGroup) private var backgroundTint = AppearanceSettings.default.tint.rawValue
+    @AppStorage(TitleScaleLimit.storageKey, store: .appGroup) private var widgetTitleScaleLimit = TitleScaleLimit.default.rawValue
     @State private var showsEraseConfirmation = false
 
     var body: some View {
@@ -77,6 +78,17 @@ struct SettingsScreen: View {
                     Text(String(localized: .settingsAppearanceFooter))
                 }
                 Section {
+                    Picker(String(localized: .settingsWidgetsTitleSizeLabel), selection: $widgetTitleScaleLimit) {
+                        ForEach(TitleScaleLimit.allCases) { limit in
+                            Text(limit.percentText).tag(limit.rawValue)
+                        }
+                    }
+                } header: {
+                    Text(String(localized: .settingsWidgetsTitle))
+                } footer: {
+                    Text(String(localized: .settingsWidgetsFooter))
+                }
+                Section {
                     Toggle(String(localized: .settingsDemoToggle), systemImage: "sparkles", isOn: Binding(
                         get: { model.demoMode },
                         set: { enabled in Task { await model.setDemoMode(enabled) } }
@@ -130,6 +142,7 @@ struct SettingsScreen: View {
             }
             .onChange(of: backgroundTexture) { reloadWidgets() }
             .onChange(of: backgroundTint) { reloadWidgets() }
+            .onChange(of: widgetTitleScaleLimit) { reloadWidgets() }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     SettingsSaveButton()
@@ -173,7 +186,7 @@ struct SettingsScreen: View {
         return String(localized: .settingsWindowsUpcomingMessage(days: model.futureWindowDays))
     }
 
-    /// Widgets read the appearance from the App Group only when they re-render.
+    /// Widgets read the appearance and the title size from the App Group only when they re-render.
     private func reloadWidgets() {
         WidgetCenter.shared.reloadTimelines(ofKind: WatchNextConstants.widgetKind)
     }
