@@ -10,4 +10,5 @@ struct WatchNextEntry: TimelineEntry {
     var kindFilter: FeedKindFilter = .all
     var showsArtwork = true
     var showsSectionTitles = true
+    var titleScaleLimit: TitleScaleLimit = .full
 }

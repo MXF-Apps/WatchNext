@@ -1741,6 +1741,198 @@
         }
       }
     },
+    "widget.configuration.titleSize.description" : {
+      "comment" : "Explains the smallest title size option of the widget; its choices are percentages.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A title too long for its row shrinks down to this percentage of its size before it is cut."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un titre trop long pour sa ligne rétrécit jusqu’à ce pourcentage de sa taille avant d’être coupé."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "标题过长时，会先缩小到其字号的这一百分比，然后才被截断。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "行に収まらないタイトルは、省略される前に、この割合まで縮小されます。"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "العنوان الأطول من سطره يتقلّص حتى هذه النسبة من حجمه قبل أن يُقتطع."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заголовок, который не помещается в строку, уменьшается до этого процента своего размера, прежде чем будет обрезан."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Titel, der nicht in seine Zeile passt, schrumpft bis auf diesen Prozentsatz seiner Größe, bevor er abgeschnitten wird."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un título demasiado largo para su fila se reduce hasta este porcentaje de su tamaño antes de cortarse."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Um título longo demais para a linha diminui até esta porcentagem do tamanho antes de ser cortado."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un titolo troppo lungo per la riga si riduce fino a questa percentuale della sua dimensione prima di essere troncato."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Een titel die niet op zijn regel past, krimpt tot dit percentage van zijn grootte voordat hij wordt afgekapt."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "행에 맞지 않는 제목은 잘리기 전에 크기의 이 비율까지 줄어듭니다."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標題過長時，會先縮小到其字級的這個百分比，然後才被截斷。"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tytuł zbyt długi dla wiersza zmniejsza się do tego procentu swojego rozmiaru, zanim zostanie obcięty."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Satırına sığmayan bir başlık, kesilmeden önce boyutunun bu yüzdesine kadar küçülür."
+          }
+        }
+      }
+    },
+    "widget.configuration.titleSize.title" : {
+      "comment" : "Widget option: how small a row title may get before it is truncated. Its choices are percentages.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smallest Title Size"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taille minimale des titres"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "标题最小字号"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タイトルの最小サイズ"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أصغر حجم للعناوين"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Минимальный размер заголовков"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kleinste Titelgröße"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamaño mínimo de los títulos"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamanho mínimo dos títulos"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimensione minima dei titoli"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kleinste titelgrootte"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "제목 최소 크기"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標題最小字級"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najmniejszy rozmiar tytułów"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En küçük başlık boyutu"
+          }
+        }
+      }
+    },
     "widget.content.all.title" : {
       "comment" : "Media kind picker title. Its stored value stays independent of language.",
       "extractionState" : "manual",

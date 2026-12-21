@@ -37,6 +37,7 @@ struct WatchNextWidgetView: View {
             WidgetBackground(settings: appearance)
         }
         .environment(\.appearance, appearance)
+        .environment(\.titleScaleLimit, entry.titleScaleLimit)
     }
 
     /// Read once per render from the App Group, where Settings stores it.

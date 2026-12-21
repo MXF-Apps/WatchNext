@@ -13,6 +13,7 @@ enum WidgetHintFormat {
 
 struct WidgetItemRow: View {
     @Environment(\.palette) private var palette
+    @Environment(\.titleScaleLimit) private var titleScaleLimit
     let item: MediaFeedItem
     let artwork: [String: Data]
     let style: WidgetRowStyle
@@ -128,11 +129,15 @@ struct WidgetItemRow: View {
     /// A magnifier marks items that aired or released but are not downloaded yet.
     private var awaitingSymbol: String? { item.isAwaitingDownload ? "magnifyingglass" : nil }
 
+    /// A title that does not fit shrinks down to the widget's limit before it
+    /// is cut. Its height stays fixed, so only missing width shrinks it: left
+    /// free, a title that fits would also shrink to absorb missing height.
     private func title(fixed: Bool) -> some View {
         Text(item.title)
             .font(titleFont.weight(.semibold))
             .lineLimit(1)
-            .fixedSize(horizontal: fixed, vertical: false)
+            .minimumScaleFactor(titleScaleLimit.factor)
+            .fixedSize(horizontal: fixed, vertical: true)
     }
 
     private func secondary(_ text: String, color: Color = .secondary, leadingSymbol: String? = nil) -> some View {

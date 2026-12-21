@@ -30,12 +30,24 @@ struct WatchNextConfigurationIntent: WidgetConfigurationIntent {
     )
     var showsSectionTitles: Bool
 
+    /// The `TitleScaleLimit` percentage, a String for the same reason as `density`.
+    @Parameter(
+        title: LocalizedStringResource("widget.configuration.titleSize.title", defaultValue: "Smallest Title Size"),
+        description: LocalizedStringResource("widget.configuration.titleSize.description", defaultValue: "A title too long for its row shrinks down to this percentage of its size before it is cut."),
+        optionsProvider: TitleScaleLimitOptionsProvider()
+    )
+    var titleSize: String?
+
     var rowDensity: RowDensity {
         RowDensity(storedValue: density) ?? .smart
     }
 
     var kindFilter: FeedKindFilter {
         FeedKindFilter(storedValue: kind) ?? .all
+    }
+
+    var titleScaleLimit: TitleScaleLimit {
+        TitleScaleLimit(storedValue: titleSize) ?? .full
     }
 }
 
@@ -51,6 +63,21 @@ struct RowDensityOptionsProvider: DynamicOptionsProvider {
 
     func defaultResult() async -> String? {
         RowDensity.smart.rawValue
+    }
+}
+
+/// Static choices for the Smallest Title Size parameter: 100% down to 60%.
+struct TitleScaleLimitOptionsProvider: DynamicOptionsProvider {
+    func results() async throws -> IntentItemCollection<String> {
+        IntentItemCollection(sections: [
+            IntentItemSection(items: TitleScaleLimit.allCases.map { limit in
+                IntentItem(limit.storedValue, title: limit.title)
+            })
+        ])
+    }
+
+    func defaultResult() async -> String? {
+        TitleScaleLimit.full.storedValue
     }
 }
 
