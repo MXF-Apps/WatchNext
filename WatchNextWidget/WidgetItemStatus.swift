@@ -2,7 +2,7 @@ import SwiftUI
 import WatchNextAppearance
 import WatchNextCore
 
-/// Ready badge or relative release time, for comfortable rows.
+/// Video quality or relative release time, for comfortable rows.
 struct WidgetItemStatus: View {
     @Environment(\.palette) private var palette
     let item: MediaFeedItem
@@ -11,13 +11,14 @@ struct WidgetItemStatus: View {
 
     var body: some View {
         if item.availability == .ready {
-            HStack(spacing: 4) {
-                Image(systemName: "checkmark.circle.fill")
-                joined(item.qualityDescription.map { String(localized: .mediaAvailabilityQualityLabel(quality: $0)) } ?? String(localized: .mediaAvailabilityReadyLabel))
+            // The section already says "ready": the line keeps only what
+            // differs from row to row, and disappears when there is nothing.
+            if let status = joined(item.qualityDescription) {
+                status
+                    .font(font)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
             }
-            .font(font)
-            .foregroundStyle(.secondary)
-            .lineLimit(1)
         } else if item.isAwaitingDownload, let text = item.relativeReleaseText(hintFormat) {
             HStack(spacing: 4) {
                 Image(systemName: "magnifyingglass")
@@ -37,10 +38,13 @@ struct WidgetItemStatus: View {
     }
 
     /// Appends a bold, tinted "and N more" when the row stands in for a whole
-    /// season, with "+N seasons" when it stands in for a grouped series.
-    private func joined(_ text: String) -> Text {
-        guard let more = item.collapsedDescription else { return Text(text) }
-        return Text(text) + Text(verbatim: " · ") + Text(more).bold().foregroundStyle(palette.emphasis)
+    /// season, with "+N seasons" when it stands in for a grouped series. Nil
+    /// when there is neither text nor count.
+    private func joined(_ text: String?) -> Text? {
+        let more = item.collapsedDescription.map { Text($0).bold().foregroundStyle(palette.emphasis) }
+        guard let text else { return more }
+        guard let more else { return Text(text) }
+        return Text(text) + Text(verbatim: " · ") + more
     }
 }
 
