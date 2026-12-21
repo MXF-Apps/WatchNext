@@ -38,6 +38,24 @@ struct DemoModeTests {
         }
     }
 
+    @Test("A cached poster counts as installed only when it is the bundled one")
+    func redrawnPosterIsReplaced() throws {
+        let directory = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let bundled = directory.appending(path: "bundled.png")
+        let cached = directory.appending(path: "cached.image")
+        try Data(repeating: 1, count: 12).write(to: bundled)
+
+        #expect(DemoSourceLoader.isInstalled(bundled, at: cached) == false)
+
+        try Data(repeating: 2, count: 7).write(to: cached)
+        #expect(DemoSourceLoader.isInstalled(bundled, at: cached) == false)
+
+        try Data(contentsOf: bundled).write(to: cached)
+        #expect(DemoSourceLoader.isInstalled(bundled, at: cached))
+    }
+
     @Test("Settings saved before demo mode existed decode with it off")
     func legacyConfigurationDecodes() throws {
         let legacy = """

@@ -214,18 +214,28 @@ public struct DemoSourceLoader: SourceLoading {
         for (cacheKey, slug) in posterAssignments {
             guard
                 let destination = ArtworkLocation.fileURL(for: cacheKey),
-                FileManager.default.fileExists(atPath: destination.path()) == false,
                 let source = posterURL(for: slug)
             else { continue }
+            if isInstalled(source, at: destination) { continue }
             do {
                 try FileManager.default.createDirectory(
                     at: destination.deletingLastPathComponent(),
                     withIntermediateDirectories: true
                 )
-                try FileManager.default.copyItem(at: source, to: destination)
+                try Data(contentsOf: source).write(to: destination, options: .atomic)
             } catch {
                 logger.warning("Could not install demo poster \(slug).", error: error, category: "Demo")
             }
         }
+    }
+
+    /// Whether the cached file is already this poster. Sizes are compared, so
+    /// a poster redrawn in a later version replaces the one an earlier
+    /// version installed.
+    static func isInstalled(_ source: URL, at destination: URL) -> Bool {
+        let bundledSize = try? FileManager.default.attributesOfItem(atPath: source.path())[.size] as? Int
+        let installedSize = try? FileManager.default.attributesOfItem(atPath: destination.path())[.size] as? Int
+        guard let bundledSize, let installedSize else { return false }
+        return bundledSize == installedSize
     }
 }
