@@ -77,7 +77,7 @@ struct WidgetPlainLayout: View {
             if arrowFirst {
                 Image(systemName: arrow)
             }
-            Text(String(localized: .widgetOverflowLabel(count: count)))
+            WidgetOverflowLabel(count: count)
             if arrowFirst == false {
                 Image(systemName: arrow)
             }

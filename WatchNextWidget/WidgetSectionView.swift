@@ -33,7 +33,7 @@ struct WidgetSectionView: View {
                 // Right after the title, so "+3" reads as part of the section
                 // count rather than floating at the trailing edge.
                 if totalCount > items.count {
-                    Text(String(localized: .widgetOverflowLabel(count: totalCount - items.count)))
+                    WidgetOverflowLabel(count: totalCount - items.count)
                         .accessibilityLabel(String(localized: .widgetOverflowAccessibilityLabel(count: totalCount - items.count)))
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(sectionColor)
