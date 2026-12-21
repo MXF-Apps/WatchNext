@@ -32,6 +32,7 @@ struct WidgetPlainLayout: View {
                     }
                     line
                     WidgetSectionAccessories(feed: entry.feed)
+                        .layoutPriority(1)
                     line
                     if comingOverflow > 0 {
                         overflow(comingOverflow, arrow: "arrow.down", color: palette.upcoming, arrowFirst: false)

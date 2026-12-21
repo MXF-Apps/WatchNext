@@ -48,12 +48,12 @@ struct WidgetSectionView: View {
                     .fill(sectionColor.opacity(0.4))
                     .frame(height: 1)
                     .frame(minWidth: 0, maxWidth: .infinity)
-                    .layoutPriority(-1)
                     .padding(.horizontal, 2)
                     // Center the rule on the small caps (about 4 pt above
                     // the baseline) instead of sitting on the baseline.
                     .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + 4 }
                     .accessibilityHidden(true)
+                    .layoutPriority(-1)
                 if let accessories {
                     accessories
                 }
@@ -77,16 +77,22 @@ struct WidgetSectionView: View {
 struct WidgetSectionAccessories: View {
     @Environment(\.palette) private var palette
     let feed: WatchNextFeed
+    private let refreshTimeScaleLimit: CGFloat = 0.6
 
     var body: some View {
         HStack(spacing: 3) {
             if let updated = feed.lastSuccessfulRefresh {
-                Text(updated, format: .dateTime.hour().minute())
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                    .accessibilityLabel(Text(.widgetRefreshUpdatedAccessibilityLabel))
-                    .accessibilityValue(Text(updated, format: .dateTime.month().day().hour().minute()))
+                ShrinkOrHideLayout(limit: refreshTimeScaleLimit) {
+                    Text(updated, format: .dateTime.hour().minute())
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(refreshTimeScaleLimit)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityLabel(Text(.widgetRefreshUpdatedAccessibilityLabel))
+                        .accessibilityValue(Text(updated, format: .dateTime.month().day().hour().minute()))
+                }
+                .clipped()
             }
             if feed.lastRefreshError != nil {
                 Image(systemName: "wifi.exclamationmark")
@@ -102,6 +108,5 @@ struct WidgetSectionAccessories: View {
             }
             .buttonStyle(.plain)
         }
-        .fixedSize(horizontal: true, vertical: false)
     }
 }

@@ -14,6 +14,7 @@ struct WatchNextWidgetView: View {
                 HStack {
                     Spacer(minLength: 0)
                     WidgetSectionAccessories(feed: entry.feed)
+                        .layoutPriority(1)
                 }
                 Spacer()
                 Label(emptyMessage, systemImage: "play.rectangle")
