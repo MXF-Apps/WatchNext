@@ -6,7 +6,7 @@ Everything needed to submit WatchNext, in one place.
 |---|---|
 | `Icon/` | `GenerateIcon.swift` draws the icon with CoreGraphics; `icon-1024.png` is the shipped variant (A, indigo) and is copied into `WatchNext/Assets.xcassets/AppIcon.appiconset/AppIcon.png`. `variants/` holds B (teal) and C (charcoal) with rounded previews; `contact-sheet.png` shows all three at 180, 120 and 60 px on light and dark. |
 | `Metadata/<locale>.md` | Paste-ready App Store Connect text per language: `en-US.md` (name, subtitle, promo text, description, keywords, plus the shared category, age rating, privacy answers, export compliance and review notes) and `fr-FR.md` (the localized fields only). Add one file per additional store language. |
-| `DemoServer/` | `demo_server.py` fakes Sonarr, Radarr and Jellyfin with an invented catalog and generated posters (`GeneratePosters.swift` → `posters/`). Used for every screenshot so no real title or artwork appears, and usable as the demo backend App Review asks for. |
+| `DemoServer/` | `demo_server.py` fakes Sonarr, Radarr and Jellyfin with an invented catalog and drawn posters (`generate_posters.py` → `posters/` and the copies demo mode ships in `Packages/WatchNextCore/Sources/WatchNextCore/Resources/DemoPosters/`). Used for every screenshot so no real title or artwork appears, and usable as the demo backend App Review asks for. |
 | `Screenshots/*-preview-*.png` | Previews of the opt-in header-less layout (small at 6.3-inch, large at 6.9-inch), for reference, not for upload. |
 | `Screenshots/<locale>/iPhone-6.9/` | 1320 × 2868 captures from the iPhone 17 Pro Max simulator, one folder per store language (`en-US`, `fr-FR`, `de-DE`, `es-ES`; `es-MX` reuses `es-ES`), clean status bar, demo catalog only: `01-ready-to-watch`, `02-coming-soon` (Ready collapsed, folded season), `03-select-items` (multi-select with the action bar), `04-widgets` (large in Comfortable and medium in Smart on one page), `05-settings`, `06-appearance` (Settings › Appearance with a Strong Orchid wash and the tint swatches), `07-widgets-small` (small next to a large, so all three sizes appear across 04 and 07). |
 | `Screenshots/<locale>/iPad-13/` | 2064 × 2752 captures from the iPad Pro 13-inch (M5) simulator, same demo catalog and the same subjects: `01-ready-to-watch`, `02-coming-soon`, `03-select-items`, `04-widgets` (small, medium and large on one page), `05-settings`, `06-appearance`. Required because the build targets iPad; App Store Connect reuses them for 12.9-inch and 11-inch. |
@@ -19,8 +19,9 @@ Everything needed to submit WatchNext, in one place.
 swiftc -O -o /tmp/genicon AppStore/Icon/GenerateIcon.swift && /tmp/genicon AppStore/Icon
 cp AppStore/Icon/icon-1024.png WatchNext/Assets.xcassets/AppIcon.appiconset/AppIcon.png
 
-# Posters, then the demo server (Sonarr :18989, Radarr :17878, Jellyfin :18096)
-swiftc -O -o /tmp/genposters AppStore/DemoServer/GeneratePosters.swift && /tmp/genposters AppStore/DemoServer/posters
+# Posters (needs macOS and Google Chrome: 600 x 900 for the server, 300 x 450 for demo mode),
+# then the demo server (Sonarr :18989, Radarr :17878, Jellyfin :18096)
+python3 AppStore/DemoServer/generate_posters.py
 python3 AppStore/DemoServer/demo_server.py
 ```
 
