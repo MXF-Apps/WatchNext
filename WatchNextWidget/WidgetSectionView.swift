@@ -48,7 +48,7 @@ struct WidgetSectionView: View {
                 // color, so the header reads as a divider. Lowest layout priority:
                 // the title and the count take the width they need first, and the
                 // rule keeps whatever is left, down to nothing.
-                Rectangle()
+                WidgetSectionRule(shortestLength: 10)
                     .fill(sectionColor.opacity(0.4))
                     .frame(height: 1)
                     .frame(minWidth: 0, maxWidth: .infinity)
