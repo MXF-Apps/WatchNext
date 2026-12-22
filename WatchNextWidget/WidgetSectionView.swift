@@ -20,6 +20,7 @@ struct WidgetSectionView: View {
     /// The section's meaning in color (ready green, upcoming orange) for the
     /// rule and the overflow count; the words themselves stay gray.
     var sectionColor: Color = .secondary
+    private let headingScaleLimit: CGFloat = 0.8
 
     var body: some View {
         VStack(alignment: .leading, spacing: style == .dense ? 2 : 3) {
@@ -29,6 +30,8 @@ struct WidgetSectionView: View {
                     .tracking(0.5)
                     .foregroundStyle(palette.heading)
                     .lineLimit(1)
+                    .minimumScaleFactor(headingScaleLimit)
+                    .fixedSize(horizontal: false, vertical: true)
                     .layoutPriority(2)
                 // Right after the title, so "+3" reads as part of the section
                 // count rather than floating at the trailing edge.
@@ -38,6 +41,7 @@ struct WidgetSectionView: View {
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(sectionColor)
                         .lineLimit(1)
+                        .fixedSize()
                         .layoutPriority(1)
                 }
                 // Hairline across the rest of the title line in the section
@@ -77,12 +81,13 @@ struct WidgetSectionView: View {
 struct WidgetSectionAccessories: View {
     @Environment(\.palette) private var palette
     let feed: WatchNextFeed
-    private let refreshTimeScaleLimit: CGFloat = 0.6
+    private let refreshTimeWidthLimit: CGFloat = 0.6
+    private let refreshTimeScaleLimit: CGFloat = 0.5
 
     var body: some View {
         HStack(spacing: 3) {
             if let updated = feed.lastSuccessfulRefresh {
-                ShrinkOrHideLayout(limit: refreshTimeScaleLimit) {
+                ShrinkFloorLayout(limit: refreshTimeWidthLimit) {
                     Text(updated, format: .dateTime.hour().minute())
                         .font(.caption2)
                         .foregroundStyle(.secondary)
@@ -92,7 +97,6 @@ struct WidgetSectionAccessories: View {
                         .accessibilityLabel(Text(.widgetRefreshUpdatedAccessibilityLabel))
                         .accessibilityValue(Text(updated, format: .dateTime.month().day().hour().minute()))
                 }
-                .clipped()
             }
             if feed.lastRefreshError != nil {
                 Image(systemName: "wifi.exclamationmark")
